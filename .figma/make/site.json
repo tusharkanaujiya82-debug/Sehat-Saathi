@@ -1,0 +1,10 @@
+{
+  "description": "Helps healthcare professionals assess patient information and explore AI-generated insights to support faster, more informed clinical decisions.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
