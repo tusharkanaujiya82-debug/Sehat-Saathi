@@ -1,11 +1,11 @@
 [
   {
     "case_code": "CASE-VANDITA-SINGH",
-    "clinical_notes": "Active clinical profile with 20 timeline records.",
+    "clinical_notes": "Active clinical profile with 14 timeline records.",
     "age": 28,
     "patient_name": "vandita singh",
     "gender": "Female",
-    "blood_group": "O+",
+    "blood_group": "B+",
     "chronic_conditions": [
       "Vitamin D deficiency"
     ],
@@ -14,148 +14,94 @@
     ],
     "history_records": [
       {
-        "id": "1793589215949",
+        "id": "1793601733881",
         "date": "02 Nov 2026",
-        "title": "Blood test: Total RBC Count (HIGH)",
-        "status": "Follow-up",
-        "color": "amber",
-        "category": "Lab",
-        "notes": "1 parameter(s) flagged: Total RBC Count: 10 %/ul [HIGH]. Recommended doctor review."
-      },
-      {
-        "id": "1793589181852",
-        "date": "02 Nov 2026",
-        "title": "Lab report: 0 Biomarkers Tested",
-        "status": "Managed",
-        "color": "green",
-        "category": "Lab",
-        "notes": "Report processed; parameters extracted and reviewed against patient baseline."
-      },
-      {
-        "id": "1793589144577",
-        "date": "02 Nov 2026",
-        "title": "Lab report: Total RBC Count (HIGH)",
-        "status": "Follow-up",
-        "color": "amber",
-        "category": "Lab",
-        "notes": "1 parameter(s) flagged: Total RBC Count: 10 %/ul [HIGH]. Recommended doctor review."
-      },
-      {
-        "id": "1793588275711",
-        "date": "02 Nov 2026",
-        "title": "Consultation: 2 din se can you recommend some ...",
-        "status": "Follow-up",
-        "color": "blue",
-        "category": "General",
-        "notes": "Namaste Vandita ji."
-      },
-      {
-        "id": "1793588251420",
-        "date": "02 Nov 2026",
-        "title": "Consultation: yes sore throat",
-        "status": "Follow-up",
-        "color": "blue",
-        "category": "General",
-        "notes": "Namaste Vandita ji."
-      },
-      {
-        "id": "1793588228889",
-        "date": "02 Nov 2026",
-        "title": "Consultation: i have cough",
-        "status": "Follow-up",
-        "color": "blue",
-        "category": "General",
-        "notes": "Namaste Vandita ji."
-      },
-      {
-        "id": "1793588163666",
-        "date": "02 Nov 2026",
-        "title": "Consultation: 101 , from 2 days ....can you re...",
-        "status": "Follow-up",
-        "color": "blue",
-        "category": "General",
-        "notes": "Namaste Vandita ji."
-      },
-      {
-        "id": "1793588432200",
-        "date": "02 Nov 2026",
-        "title": "Pelvis & Hip Radiograph · Intertrochanteric Region Abnormality",
-        "status": "Follow-up",
-        "color": "amber",
-        "category": "General",
-        "notes": "Intertrochanteric Region: Clear fracture line extending across the intertrochanteric zone with displacement of the greater trochanter fragments. Femoral Head and Neck: Maintained sphericity of the femoral head with preservation of the medial neck contour. (Conf: 95%)."
-      },
-      {
-        "id": "1793560488316",
-        "date": "02 Nov 2026",
-        "title": "Chest X-Ray: INCONCLUSIVE",
-        "status": "Follow-up",
-        "color": "amber",
-        "category": "General",
-        "notes": "Right Hip Joint: The radiograph demonstrates a right hip or proximal femur region rather than a chest X-ray. There appears to be a complex fracture involving the greater trochanter and proximal femoral neck area. Bones: Given the patient's history of Vitamin D deficiency, underlying bone density issues should be considered. (Conf: 95%)."
-      },
-      {
-        "id": "1793560288735",
-        "date": "02 Nov 2026",
-        "title": "Consultation: hnn dikhii",
-        "status": "Follow-up",
-        "color": "blue",
-        "category": "General",
-        "notes": "Ye sunkar achha laga ki paracetamol se aapko thodi rahat mili hai, Arjun."
-      },
-      {
-        "id": "1793560263482",
-        "date": "02 Nov 2026",
-        "title": "Consultation: yes paracetamol",
-        "status": "Follow-up",
-        "color": "blue",
-        "category": "General",
-        "notes": "Theek hai Arjun, paracetamol lene se bukhar mein thodi rahat milni chahiye."
-      },
-      {
-        "id": "1793559990329",
-        "date": "02 Nov 2026",
-        "title": "Consultation: sponging bhi karne chahiye?",
-        "status": "Follow-up",
-        "color": "blue",
-        "category": "General",
-        "notes": "Namaste Arjun."
-      },
-      {
-        "id": "1793559951963",
-        "date": "02 Nov 2026",
-        "title": "Consultation: temp 101 mujhe kya karna chahiye...",
-        "status": "Follow-up",
-        "color": "blue",
-        "category": "General",
-        "notes": "Namaste Arjun."
-      },
-      {
-        "id": "1793559819110",
-        "date": "02 Nov 2026",
-        "title": "Consultation: ok i have fever",
-        "status": "Follow-up",
-        "color": "blue",
-        "category": "General",
-        "notes": "Namaste Arjun."
-      },
-      {
-        "id": "1793588124071",
-        "date": "02 Nov 2026",
-        "title": "Consultation: fever hai",
-        "status": "Follow-up",
-        "color": "blue",
-        "category": "General",
-        "notes": "Namaste Vandita ji."
-      },
-      {
-        "id": "1793557622116",
-        "date": "01 Nov 2026",
         "title": "Consultation: i have fever",
         "status": "Follow-up",
         "color": "blue",
         "category": "General",
-        "notes": "Namaste Arjun."
+        "notes": "Namaste Vandita."
+      },
+      {
+        "id": "1793601724885",
+        "date": "02 Nov 2026",
+        "title": "Forearm Radiograph · Complete Shaft Fracture of Radius and Ulna",
+        "status": "Follow-up",
+        "color": "amber",
+        "category": "General",
+        "notes": "Radius Bone Shaft: Complete transverse/oblique fracture of the mid-to-distal radial shaft with notable displacement and angulation. Ulna Bone Shaft: Complete displaced fracture of the ulnar shaft with significant distraction of the bone ends. (Conf: 98%)."
+      },
+      {
+        "id": "1793597622842",
+        "date": "02 Nov 2026",
+        "title": "Consultation: haath pe and chote daane hai fro...",
+        "status": "Follow-up",
+        "color": "blue",
+        "category": "General",
+        "notes": "Samajh gayi, Vandita."
+      },
+      {
+        "id": "1793597596417",
+        "date": "02 Nov 2026",
+        "title": "Consultation: khujli",
+        "status": "Follow-up",
+        "color": "blue",
+        "category": "General",
+        "notes": "Samajh gayi, Vandita."
+      },
+      {
+        "id": "1793597575272",
+        "date": "02 Nov 2026",
+        "title": "Consultation: i have skin rash",
+        "status": "Follow-up",
+        "color": "blue",
+        "category": "General",
+        "notes": "Namaste Vandita."
+      },
+      {
+        "id": "1793557480557",
+        "date": "01 Nov 2026",
+        "title": "Consultation: i have leg pain",
+        "status": "Follow-up",
+        "color": "blue",
+        "category": "General",
+        "notes": "Namaste vandita singh."
+      },
+      {
+        "id": "1793557384941",
+        "date": "01 Nov 2026",
+        "title": "Consultation: i am having stomach pain in my h...",
+        "status": "Follow-up",
+        "color": "blue",
+        "category": "General",
+        "notes": "Namaste Vandita."
+      },
+      {
+        "id": "1793557060994",
+        "date": "01 Nov 2026",
+        "title": "Consultation: fever hai",
+        "status": "Follow-up",
+        "color": "blue",
+        "category": "General",
+        "notes": "Namaste Vandita."
+      },
+      {
+        "id": "1793556966994",
+        "date": "01 Nov 2026",
+        "title": "Consultation: i have cough can u give me some ...",
+        "status": "Follow-up",
+        "color": "blue",
+        "category": "General",
+        "notes": "Namaste Vandita."
+      },
+      {
+        "id": "1793557017760",
+        "date": "01 Nov 2026",
+        "title": "Consultation: i have cough",
+        "status": "Follow-up",
+        "color": "blue",
+        "category": "General",
+        "notes": "Namaste Vandita."
       },
       {
         "id": "1",
@@ -194,7 +140,7 @@
         "notes": "Seasonal pollen allergies managed with antihistamines."
       }
     ],
-    "created_at": "2026-11-02T03:13:35.963443+00:00",
-    "id": "cc800771-1350-4c9d-9628-3569f6b8beed"
+    "created_at": "2026-11-02T06:42:13.914545+00:00",
+    "id": "a55d359e-358d-419d-b65c-5d34f86b18dc"
   }
 ]

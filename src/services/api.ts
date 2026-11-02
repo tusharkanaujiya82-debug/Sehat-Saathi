@@ -413,3 +413,48 @@ export async function generateClinicalFusion(
   }
   return data as ClinicalFusionResponse;
 }
+
+// Burn classification response
+export interface BurnAnalysisResponse {
+  success: boolean;
+  filename: string;
+  degree: 1 | 2 | 3;
+  degree_label: string;
+  confidence: number;
+  visual_signs: string[];
+  summary: string;
+  guidance: string;
+  emergency: boolean;
+  model?: string;
+}
+
+// Upload and evaluate burn photograph
+export async function analyzeBurnImage(file: File): Promise<BurnAnalysisResponse> {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 20000);
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/burn/analyze`, {
+      method: "POST",
+      body: formData,
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
+
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.detail || "Unable to evaluate burn photo.");
+    }
+    return data as BurnAnalysisResponse;
+  } catch (err: unknown) {
+    clearTimeout(timeoutId);
+    if (err && typeof err === "object" && "name" in err && err.name === "AbortError") {
+      throw new Error("Burn photo analysis timed out. Please try again.");
+    }
+    throw err;
+  }
+}
+

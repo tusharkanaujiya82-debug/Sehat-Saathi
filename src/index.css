@@ -2090,3 +2090,1316 @@ main { min-height: calc(100vh - 74px); }
   height: auto;
 }
 
+/* ============================================================================
+   4. BURN TRIAGE & ONE-BY-ONE STEPPER STYLES
+   ============================================================================ */
+.cpr-layout.cpr-layout-burns {
+  display: flex;
+  flex-direction: column;
+}
+.cpr-layout.cpr-layout-burns .cpr-visual {
+  width: 100%;
+  min-height: auto;
+  padding: 24px;
+}
+.cpr-layout.cpr-layout-burns .aid-steps {
+  border-top: 1px solid #dce6e2;
+  border-left: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  padding: 16px 20px;
+  gap: 12px;
+}
+.cpr-layout.cpr-layout-burns .aid-steps > div {
+  padding: 10px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.burn-triage-view {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Top Triage Status Bar */
+.burn-triage-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1.5px solid #dce8e4;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.burn-severity-badge-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.burn-degree-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: 1.5px solid;
+}
+.burn-degree-pill.degree-1 {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+.burn-degree-pill.degree-2 {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+.burn-degree-pill.degree-3 {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.degree-num-circle {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font: 900 13px 'Manrope', sans-serif;
+  color: #ffffff;
+}
+.degree-1 .degree-num-circle {
+  background: #16a34a;
+}
+.degree-2 .degree-num-circle {
+  background: #d97706;
+}
+.degree-3 .degree-num-circle {
+  background: #dc2626;
+}
+
+.degree-texts {
+  display: flex;
+  flex-direction: column;
+}
+.degree-kicker {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  text-transform: uppercase;
+}
+.degree-texts strong {
+  font: 800 14px 'Manrope', sans-serif;
+}
+.degree-1 .degree-texts strong {
+  color: #15803d;
+}
+.degree-2 .degree-texts strong {
+  color: #b45309;
+}
+.degree-3 .degree-texts strong {
+  color: #b91c1c;
+}
+
+.burn-confidence-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font: 800 11px 'Manrope', sans-serif;
+}
+
+.burn-signs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.burn-sign-pill {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.burn-top-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.burn-degree-switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #f1f5f9;
+  padding: 3px 6px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+.switcher-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  margin-right: 2px;
+}
+.degree-tab-btn {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: 700 11px 'Manrope', sans-serif;
+  color: #475569;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.degree-tab-btn:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+.degree-tab-btn.active {
+  background: #173f3a;
+  color: #ffffff;
+  border-color: #173f3a;
+  box-shadow: 0 2px 6px rgba(23,63,58,0.25);
+}
+
+.btn-burn-reupload {
+  height: 32px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font: 700 11px 'Manrope', sans-serif;
+  color: #334155;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-burn-reupload:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+/* Clinical Summary Bar */
+.burn-clinical-summary-bar {
+  background: #eef6f3;
+  border: 1px solid #c8dfd7;
+  border-radius: 9px;
+  padding: 10px 16px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #1e453e;
+}
+.burn-clinical-summary-bar p {
+  margin: 0;
+}
+.burn-clinical-summary-bar strong {
+  color: #14352f;
+}
+
+/* ============================================================================
+   ONE-BY-ONE BURN STEPPER CONTAINER & CONTROLS
+   ============================================================================ */
+.burn-step-by-step-box {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stepper-tab-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.stepper-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.step-pill-btn {
+  height: 34px;
+  padding: 0 12px;
+  border: 1.5px solid #d1ded9;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #43625b;
+  font: 700 11.5px 'Manrope', sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+.step-pill-btn:hover {
+  border-color: #173f3a;
+  background: #f2f7f5;
+  color: #173f3a;
+}
+.step-pill-btn.active {
+  background: #173f3a;
+  color: #ffffff;
+  border-color: #173f3a;
+  box-shadow: 0 2px 8px rgba(23,63,58,0.22);
+}
+.step-num {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  margin-right: 6px;
+  font-size: 10px;
+  font-weight: 800;
+}
+.step-pill-btn.active .step-num {
+  background: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.btn-auto-toggle {
+  height: 32px;
+  padding: 0 12px;
+  border: 1.5px solid #c3d9d2;
+  border-radius: 8px;
+  background: #eaf4f0;
+  color: #1e5249;
+  font: 700 11px 'Manrope', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-auto-toggle:hover {
+  background: #d8ece5;
+}
+.btn-auto-toggle.playing {
+  background: #059669;
+  color: #ffffff;
+  border-color: #059669;
+}
+
+/* Step Header Banner */
+.step-header-banner {
+  background: #ffffff;
+  border: 1.5px solid #dce8e4;
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+.header-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.step-count-kicker {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #15803d;
+  background: #ecfdf5;
+  padding: 2px 8px;
+  border-radius: 12px;
+  border: 1px solid #bbf7d0;
+}
+.step-header-banner h3 {
+  margin: 0;
+  font: 800 14px 'Manrope', sans-serif;
+  color: #173f3a;
+}
+.step-header-banner p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+/* Step Cards Row (Side-by-Side DO vs DON'T) */
+.step-cards-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+@media (max-width: 768px) {
+  .step-cards-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.step-card {
+  border-radius: 12px;
+  border: 2px solid;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+.step-card.do-card {
+  border-color: #86efac;
+}
+.step-card.dont-card {
+  border-color: #fca5a5;
+}
+
+.card-top-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  font: 800 11.5px 'Manrope', sans-serif;
+  letter-spacing: 0.04em;
+}
+.card-top-tag.green {
+  background: #ecfdf5;
+  color: #166534;
+  border-bottom: 1.5px solid #bbf7d0;
+}
+.card-top-tag.red {
+  background: #fef2f2;
+  color: #991b1b;
+  border-bottom: 1.5px solid #fecaca;
+}
+.tag-icon {
+  font-size: 15px;
+}
+
+.card-svg-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 12px;
+  min-height: 190px;
+}
+.green-stage {
+  background: linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 100%);
+}
+.red-stage {
+  background: linear-gradient(180deg, #fff5f5 0%, #fef2f2 100%);
+}
+.burn-canvas-svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  display: block;
+}
+
+.card-bottom-banner {
+  padding: 12px 14px;
+  text-align: left;
+}
+.card-bottom-banner.green {
+  background: #f0fdf4;
+  border-top: 1px solid #bbf7d0;
+}
+.card-bottom-banner.green strong {
+  display: block;
+  color: #14532d;
+  font: 800 13px 'Manrope', sans-serif;
+  margin-bottom: 4px;
+}
+.card-bottom-banner.green p {
+  margin: 0;
+  color: #166534;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.card-bottom-banner.red {
+  background: #fef2f2;
+  border-top: 1px solid #fecaca;
+}
+.card-bottom-banner.red strong {
+  display: block;
+  color: #7f1d1d;
+  font: 800 13px 'Manrope', sans-serif;
+  margin-bottom: 4px;
+}
+.card-bottom-banner.red p {
+  margin: 0;
+  color: #991b1b;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+/* Stepper Bottom Controls */
+.stepper-bottom-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  margin-top: 2px;
+}
+.btn-step-prev, .btn-step-next {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font: 700 12px 'Manrope', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-step-prev {
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+}
+.btn-step-prev:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.btn-step-prev:not(:disabled):hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+.btn-step-next {
+  border: 0;
+  background: #15803d;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25);
+}
+.btn-step-next:hover {
+  background: #166534;
+}
+
+.step-dots-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.step-dots-indicator .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.step-dots-indicator .dot.active {
+  width: 26px;
+  border-radius: 6px;
+  background: #15803d;
+}
+.step-dots-indicator .dot.completed {
+  background: #86efac;
+}
+
+/* ============================================================================
+   EMERGENCY PROTOCOL VIEW (Degree 2 & 3)
+   ============================================================================ */
+.burn-emergency-alert-card {
+  border: 2px solid #f87171;
+  background: #fff5f5;
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.emergency-alert-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.emergency-beacon-circle {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #ffffff;
+  animation: emergencyPulse 1.2s infinite;
+}
+.emergency-alert-header h3 {
+  margin: 0;
+  font: 800 16px 'Manrope', sans-serif;
+  color: #991b1b;
+}
+.emergency-alert-header p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #7f1d1d;
+  line-height: 1.45;
+}
+
+.emergency-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (max-width: 680px) {
+  .emergency-rules-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.emergency-rule-item {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #fee2e2;
+}
+.emergency-rule-item .rule-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+.emergency-rule-item strong {
+  display: block;
+  font: 800 12px 'Manrope', sans-serif;
+  color: #7f1d1d;
+  margin-bottom: 2px;
+}
+.emergency-rule-item.do strong {
+  color: #166534;
+}
+.emergency-rule-item p {
+  margin: 0;
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.emergency-cta-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #fecaca;
+}
+.btn-call-emergency-direct {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #dc2626;
+  color: #ffffff;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font: 800 13px 'Manrope', sans-serif;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+  transition: all 0.2s ease;
+}
+.btn-call-emergency-direct:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+.emergency-cta-bar span {
+  font-size: 11px;
+  color: #991b1b;
+  font-weight: 600;
+}
+
+/* Keyframe animations for Burn Steps */
+/* Step 1: Pull away */
+.hand-pulled-away {
+  animation: pullAwayAnim 1.6s ease-out infinite;
+}
+@keyframes pullAwayAnim {
+  0% { transform: translate(65px, 15px); }
+  35%, 100% { transform: translate(30px, 15px); }
+}
+.fade-flame {
+  animation: flameDissolve 1.6s ease-out infinite;
+}
+@keyframes flameDissolve {
+  0% { opacity: 0.9; transform: scale(1); }
+  40%, 100% { opacity: 0; transform: scale(0.4); }
+}
+.fade-heat-wave {
+  animation: heatDissipate 1.6s ease-out infinite;
+}
+@keyframes heatDissipate {
+  0% { opacity: 0.8; transform: translateY(0); }
+  45%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+
+/* Step 2: Running tap water stream */
+.running-water-flow {
+  animation: waterPulseFlow 0.8s ease-in-out infinite alternate;
+}
+@keyframes waterPulseFlow {
+  0% { opacity: 0.75; transform: scaleX(1); }
+  100% { opacity: 0.95; transform: scaleX(1.08); }
+}
+.splash {
+  animation: splashSpray 0.9s ease-out infinite;
+}
+.splash.s1 { animation-delay: 0.1s; }
+.splash.s2 { animation-delay: 0.3s; }
+.splash.s3 { animation-delay: 0.5s; }
+@keyframes splashSpray {
+  0% { transform: translateY(0) scale(0.6); opacity: 0.9; }
+  100% { transform: translateY(-8px) scale(1.2); opacity: 0; }
+}
+.steam-line {
+  animation: steamRiseFade 1.2s ease-out infinite;
+}
+.steam-line.st1 { animation-delay: 0.2s; }
+.steam-line.st2 { animation-delay: 0.6s; }
+@keyframes steamRiseFade {
+  0% { transform: translateY(0); opacity: 0.7; }
+  100% { transform: translateY(-14px); opacity: 0; }
+}
+
+/* Step 2 DON'T: Ice cube drop & Red X */
+.ice-cube-drop {
+  animation: iceDropBounce 1.4s ease-out infinite;
+}
+@keyframes iceDropBounce {
+  0% { transform: translate(68px, 60px); opacity: 0.3; }
+  40% { transform: translate(68px, 92px); opacity: 1; }
+  50% { transform: translate(68px, 86px); }
+  60%, 100% { transform: translate(68px, 88px); opacity: 1; }
+}
+.red-x-pulse {
+  animation: pulseRedX 1.2s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes pulseRedX {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(220, 38, 38, 0.4)); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.7)); }
+}
+
+/* Step 3: Aloe Vera tube */
+.gel-tube-widget {
+  animation: tubeSqueezeMotion 1.8s ease-in-out infinite;
+}
+@keyframes tubeSqueezeMotion {
+  0%, 100% { transform: translate(135px, 46px) rotate(0deg); }
+  50% { transform: translate(122px, 52px) rotate(-8deg); }
+}
+.home-remedy {
+  animation: homeSlideIn 1.6s ease-out infinite;
+}
+.home-remedy.r1 { animation-delay: 0.1s; }
+.home-remedy.r2 { animation-delay: 0.25s; }
+.home-remedy.r3 { animation-delay: 0.4s; }
+@keyframes homeSlideIn {
+  0% { opacity: 0.3; transform: translateX(20px); }
+  50%, 100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Step 4: Sterile dressing unwrap */
+.sterile-dressing-wrap {
+  animation: dressingUnfold 1.8s ease-out infinite;
+}
+@keyframes dressingUnfold {
+  0% { transform: scaleX(0.4); opacity: 0.4; }
+  60%, 100% { transform: scaleX(1); opacity: 1; }
+}
+.dirty-rag-wrap {
+  animation: dirtyWobble 1.8s ease-in-out infinite;
+}
+@keyframes dirtyWobble {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg) scale(1.03); }
+}
+
+/* Step 5: Tablet drop & Scratching */
+.pill-dropping {
+  animation: pillDropMotion 1.4s ease-out infinite;
+}
+@keyframes pillDropMotion {
+  0% { transform: translateY(-16px); opacity: 0; }
+  50%, 100% { transform: translateY(18px); opacity: 1; }
+}
+.scratching-fingers {
+  animation: scratchAction 1.1s ease-in-out infinite;
+}
+@keyframes scratchAction {
+  0%, 100% { transform: translate(115px, 75px); }
+  50% { transform: translate(110px, 82px) rotate(-6deg); }
+}
+
+/* Step 6: Checkmark growing */
+.checkmark-growing {
+  animation: checkGrowPulse 1.2s ease-in-out infinite;
+  transform-origin: 100px 55px;
+}
+@keyframes checkGrowPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 3px rgba(22, 163, 74, 0.4)); }
+  50% { transform: scale(1.1); filter: drop-shadow(0 0 8px rgba(22, 163, 74, 0.7)); }
+}
+
+/* ============================================================================
+   QUICK BURN TEST SIMULATION BUTTONS
+   ============================================================================ */
+.burn-quick-test-actions {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #cbdad6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.quick-test-label {
+  font-size: 10px;
+  font-weight: 800;
+  color: #64748b;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.quick-burn-btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+.btn-quick-burn {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font: 700 11px 'Manrope', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid;
+}
+.btn-quick-burn.degree-1 {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #166534;
+}
+.btn-quick-burn.degree-1:hover {
+  background: #dcfce7;
+  border-color: #22c55e;
+}
+.btn-quick-burn.degree-2 {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #b45309;
+}
+.btn-quick-burn.degree-2:hover {
+  background: #fef3c7;
+  border-color: #f59e0b;
+}
+.btn-quick-burn.degree-3 {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+.btn-quick-burn.degree-3:hover {
+  background: #fee2e2;
+  border-color: #ef4444;
+}
+
+/* ============================================================================
+   5. 2ND DEGREE BURN STYLES (DUAL COLUMN: 4-STEP STEPPER + RED AMBULANCE 102 BOX)
+   ============================================================================ */
+.second-degree-burn-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 16px;
+  align-items: start;
+  width: 100%;
+}
+@media (max-width: 960px) {
+  .second-degree-burn-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+.second-degree-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.step-count-kicker.amber {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #b45309;
+}
+
+/* Red Emergency Box for CALL AMBULANCE 102 */
+.call-ambulance-102-box {
+  background: linear-gradient(180deg, #fff1f2 0%, #fee2e2 100%);
+  border: 2px solid #ef4444;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 4px 18px rgba(220, 38, 38, 0.15);
+}
+
+.ambulance-box-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ambulance-siren-beacon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #dc2626;
+  color: #ffffff;
+  position: relative;
+  animation: emergencyPulse 1.2s infinite;
+}
+.siren-pulse-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #ef4444;
+  animation: beaconRing 1.4s ease-out infinite;
+}
+@keyframes beaconRing {
+  0% { transform: scale(0.9); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.ambulance-kicker {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #991b1b;
+  text-transform: uppercase;
+  display: block;
+}
+.ambulance-box-header h3 {
+  margin: 2px 0 1px;
+  font: 900 17px 'Manrope', sans-serif;
+  color: #7f1d1d;
+  letter-spacing: 0.02em;
+}
+.ambulance-box-header small {
+  color: #991b1b;
+  font-size: 10px;
+  font-weight: 700;
+  display: block;
+}
+
+.ambulance-call-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.btn-ambulance-102-primary {
+  background: #dc2626;
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+  transition: all 0.2s ease;
+}
+.btn-ambulance-102-primary:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.5);
+}
+.phone-icon-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.btn-ambulance-text strong {
+  display: block;
+  font: 900 14px 'Manrope', sans-serif;
+  letter-spacing: 0.04em;
+}
+.btn-ambulance-text span {
+  display: block;
+  font-size: 10.5px;
+  opacity: 0.95;
+}
+
+.btn-ambulance-112-secondary {
+  background: #ffffff;
+  color: #b91c1c;
+  border: 1.5px solid #fca5a5;
+  padding: 9px 14px;
+  border-radius: 8px;
+  text-align: center;
+  font: 800 11px 'Manrope', sans-serif;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: block;
+}
+.btn-ambulance-112-secondary:hover {
+  background: #fef2f2;
+  border-color: #ef4444;
+}
+
+.ambulance-criteria-box {
+  background: #ffffff;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.ambulance-criteria-box h4 {
+  margin: 0 0 8px;
+  font: 800 11.5px 'Manrope', sans-serif;
+  color: #991b1b;
+}
+.ambulance-criteria-box ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ambulance-criteria-box li {
+  font-size: 11px;
+  color: #475569;
+  line-height: 1.35;
+}
+.ambulance-criteria-box strong {
+  color: #1e293b;
+}
+
+/* ============================================================================
+   6. 3RD DEGREE BURN STYLES (SPEEDING AMBULANCE & RUSH TO HOSPITAL)
+   ============================================================================ */
+.third-degree-burn-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+/* Rush Hospital Emergency Alert Banner */
+.rush-hospital-alert-banner {
+  background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #dc2626 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 6px 22px rgba(185, 28, 28, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+.rush-hospital-alert-banner::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.alert-siren-flare {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  position: relative;
+  animation: emergencyPulse 1s infinite;
+}
+.flare-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  animation: beaconRing 1.2s ease-out infinite;
+}
+.flare-ring.f2 {
+  animation-delay: 0.6s;
+}
+
+.rush-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.rush-kicker {
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #fef08a;
+  text-transform: uppercase;
+}
+.rush-banner-copy h2 {
+  margin: 0;
+  font: 900 22px 'Manrope', sans-serif;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+.rush-banner-copy p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #fee2e2;
+}
+
+/* Speeding Ambulance Canvas Container */
+.ambulance-animation-canvas {
+  width: 100%;
+  background: #0f172a;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  border: 2px solid #334155;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ambulance-speed-svg {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  display: block;
+}
+
+/* Speed Lines Behind Ambulance */
+.speed-lines-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.speed-line {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  border-radius: 2px;
+  animation: speedStreak 0.5s linear infinite;
+}
+.speed-line.sl1 { top: 75px; width: 120px; animation-delay: 0.1s; }
+.speed-line.sl2 { top: 95px; width: 160px; animation-delay: 0.25s; }
+.speed-line.sl3 { top: 125px; width: 100px; animation-delay: 0.4s; }
+.speed-line.sl4 { top: 145px; width: 140px; animation-delay: 0.18s; }
+
+@keyframes speedStreak {
+  0% { transform: translateX(540px); opacity: 0; }
+  30% { opacity: 0.8; }
+  100% { transform: translateX(-200px); opacity: 0; }
+}
+
+/* Animated Dashed Road Lines */
+.animated-road-stripes line {
+  animation: roadSpeed 0.35s linear infinite;
+}
+@keyframes roadSpeed {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 55px; }
+}
+
+/* Vehicle Suspension & Wheels */
+.ambulance-vehicle-group {
+  animation: vehicleBob 0.35s ease-in-out infinite alternate;
+}
+@keyframes vehicleBob {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-2px); }
+}
+
+.spinning-ambulance-wheel {
+  animation: wheelSpin 0.35s linear infinite;
+  transform-origin: center;
+}
+@keyframes wheelSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Siren Flashing Keyframes */
+.ambulance-siren-red {
+  animation: sirenFlashRed 0.4s infinite alternate;
+}
+@keyframes sirenFlashRed {
+  0% { opacity: 1; fill: #ef4444; }
+  100% { opacity: 0.3; fill: #7f1d1d; }
+}
+.ambulance-siren-blue {
+  animation: sirenFlashBlue 0.4s infinite alternate;
+  animation-delay: 0.2s;
+}
+@keyframes sirenFlashBlue {
+  0% { opacity: 0.3; fill: #1e3a8a; }
+  100% { opacity: 1; fill: #3b82f6; }
+}
+
+.siren-radiant-wave-red {
+  animation: wavePulseRed 0.5s ease-out infinite;
+}
+@keyframes wavePulseRed {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.siren-radiant-wave-blue {
+  animation: wavePulseBlue 0.5s ease-out infinite;
+  animation-delay: 0.25s;
+}
+@keyframes wavePulseBlue {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Rush Call Buttons */
+.rush-action-strip {
+  width: 100%;
+}
+.rush-call-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (max-width: 680px) {
+  .rush-call-buttons {
+    grid-template-columns: 1fr;
+  }
+}
+.btn-rush-ambulance-102 {
+  background: #dc2626;
+  color: #ffffff;
+  padding: 14px 18px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  box-shadow: 0 4px 18px rgba(220, 38, 38, 0.4);
+  transition: all 0.2s ease;
+}
+.btn-rush-ambulance-102:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(220, 38, 38, 0.5);
+}
+.btn-rush-112-call {
+  background: #1e293b;
+  color: #ffffff;
+  border: 1.5px solid #475569;
+  padding: 14px 18px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.btn-rush-112-call:hover {
+  background: #334155;
+  border-color: #64748b;
+  transform: translateY(-2px);
+}
+.btn-icon {
+  font-size: 24px;
+}
+.btn-rush-ambulance-102 strong, .btn-rush-112-call strong {
+  display: block;
+  font: 900 15px 'Manrope', sans-serif;
+  letter-spacing: 0.03em;
+}
+.btn-rush-ambulance-102 small, .btn-rush-112-call small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+/* Third Degree Critical Rules Grid */
+.third-degree-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+@media (max-width: 768px) {
+  .third-degree-rules-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.critical-rule-card {
+  border-radius: 12px;
+  border: 1.5px solid;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+.critical-rule-card.dont {
+  border-color: #fca5a5;
+}
+.critical-rule-card.do {
+  border-color: #86efac;
+}
+.rule-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  font: 800 12px 'Manrope', sans-serif;
+  letter-spacing: 0.04em;
+}
+.rule-card-header.red {
+  background: #fef2f2;
+  color: #991b1b;
+  border-bottom: 1.5px solid #fecaca;
+}
+.rule-card-header.green {
+  background: #ecfdf5;
+  color: #166534;
+  border-bottom: 1.5px solid #bbf7d0;
+}
+.critical-rule-card ul {
+  margin: 0;
+  padding: 14px 18px 14px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.critical-rule-card li {
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.4;
+}
+.critical-rule-card strong {
+  color: #1e293b;
+}
+
+
+

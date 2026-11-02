@@ -1402,3 +1402,1418 @@ export function SprainRiceAnimation() {
     </div>
   )
 }
+
+// ============================================================================
+// 4. 1ST DEGREE BURN ANIMATION (Clean "One by One" Step-by-Step Experience)
+// ============================================================================
+export function FirstDegreeBurnAnimation() {
+  const [step, setStep] = useState<number>(1) // 1, 2, 3, 4, 5, 6
+  const [isAutoPlaying, setIsAutoPlaying] = useState<boolean>(false)
+
+  // Auto-play timer (if user explicitly chooses to auto-advance through steps)
+  useEffect(() => {
+    if (!isAutoPlaying) return
+    const interval = setInterval(() => {
+      setStep((prev) => (prev >= 6 ? 1 : prev + 1))
+    }, 3200)
+    return () => clearInterval(interval)
+  }, [isAutoPlaying])
+
+  const stepMeta = [
+    {
+      num: 1,
+      title: 'STEP 1 OF 6 — STOP THE BURNING',
+      subtitle: 'Immediately remove the hand or limb from the heat source to stop further thermal penetration.',
+      doText: 'Stop the burning immediately',
+      doDetail: 'Pull the hand away at once. Small flames and radiant heat waves quickly dissipate.',
+      dontText: "Don't continue touching heat",
+      dontDetail: 'Leaving skin in contact with the hot surface allows heat to damage deeper tissue layers.',
+    },
+    {
+      num: 2,
+      title: 'STEP 2 OF 6 — COOL THE BURN (20 MINUTES)',
+      subtitle: 'Run cool, clean tap water continuously over the burned skin for 20 minutes.',
+      doText: 'Cool under running water (20 min)',
+      doDetail: 'Gentle running water rapidly draws heat out of the skin and relieves acute throbbing pain.',
+      dontText: "Don't use ice or ice water",
+      dontDetail: 'Ice causes severe vasoconstriction, hypothermia, and secondary frostbite tissue necrosis.',
+    },
+    {
+      num: 3,
+      title: 'STEP 3 OF 6 — APPLY ALOE VERA OR PETROLEUM JELLY',
+      subtitle: 'Apply a soothing layer of pure aloe vera gel or fragrance-free petroleum jelly.',
+      doText: 'Apply Aloe Vera or Petroleum Jelly',
+      doDetail: 'Keeps the superficial epidermis hydrated, restores moisture barrier, and calms stinging.',
+      dontText: "Don't use home remedies (butter, oil, toothpaste)",
+      dontDetail: 'Butter, ghee, oils, and toothpaste trap heat in the skin and introduce bacterial infection.',
+    },
+    {
+      num: 4,
+      title: 'STEP 4 OF 6 — COVER WITH A STERILE DRESSING',
+      subtitle: 'Gently wrap a clean, sterile non-stick gauze dressing loosely over the burn.',
+      doText: 'Cover with a sterile dressing',
+      doDetail: 'Protects fragile skin from friction and airborne contaminants without sticking to the wound.',
+      dontText: "Don't use dirty cloth or fibrous materials",
+      dontDetail: 'Dirty rags, cotton wool, or fluffy cloths introduce pathogens and stick painfully to skin.',
+    },
+    {
+      num: 5,
+      title: 'STEP 5 OF 6 — TAKE PAIN RELIEVER IF PERSISTENT PAIN',
+      subtitle: 'Take over-the-counter paracetamol or ibuprofen if pain persists. Never scratch the burn.',
+      doText: 'Take a pain reliever if needed',
+      doDetail: 'Eases pain and systemic discomfort safely while the epidermis heals over 3–5 days.',
+      dontText: "Don't scratch or rub the burn",
+      dontDetail: 'Scratching peels away protective skin layers, causing scarring and bacterial entry.',
+    },
+    {
+      num: 6,
+      title: 'STEP 6 OF 6 — MONITOR HEALING (3–6 DAYS)',
+      subtitle: 'Superficial 1st-degree burns heal naturally in 3 to 6 days. Watch for infection signs.',
+      doText: 'Clean skin heals in 3–6 days (No scars)',
+      doDetail: 'Epidermal skin restores completely without scarring. Keep protected and gently moisturized.',
+      dontText: 'Watch for signs of infection (pus, fever)',
+      dontDetail: 'If the burn becomes hot, swollen, produces pus, or red streaks spread, seek medical evaluation.',
+    },
+  ]
+
+  const currentMeta = stepMeta[step - 1]
+
+  return (
+    <div className="burn-step-by-step-box">
+      {/* Step Tabs Navigation */}
+      <div className="stepper-tab-bar">
+        <div className="stepper-pills">
+          {stepMeta.map((s) => (
+            <button
+              key={s.num}
+              type="button"
+              className={`step-pill-btn ${step === s.num ? 'active' : ''}`}
+              onClick={() => { setStep(s.num); setIsAutoPlaying(false) }}
+            >
+              <span className="step-num">{s.num}</span>
+              <span className="step-label">
+                {s.num === 1 ? 'Stop Heat' : s.num === 2 ? 'Cool Water' : s.num === 3 ? 'Aloe Vera' : s.num === 4 ? 'Sterile Wrap' : s.num === 5 ? 'Pain Relief' : 'Healed Skin'}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className={`btn-auto-toggle ${isAutoPlaying ? 'playing' : ''}`}
+          onClick={() => setIsAutoPlaying(!isAutoPlaying)}
+          title="Auto-advance through all 6 steps"
+        >
+          {isAutoPlaying ? '⏸ Pause Auto-play' : '▶ Auto-play Steps'}
+        </button>
+      </div>
+
+      {/* Step Header Banner */}
+      <div className="step-header-banner">
+        <div className="header-badge-row">
+          <span className="step-count-kicker">STEP {step} OF 6</span>
+          <h3>{currentMeta.title}</h3>
+        </div>
+        <p>{currentMeta.subtitle}</p>
+      </div>
+
+      {/* Side-by-Side DO vs DON'T Cards for THIS SPECIFIC STEP */}
+      <div className="step-cards-row">
+        {/* ================= LEFT (GREEN DO) ================= */}
+        <div className="step-card do-card">
+          <div className="card-top-tag green">
+            <span className="tag-icon">✅</span>
+            <strong>DO (CORRECT FIRST AID)</strong>
+          </div>
+
+          <div className="card-svg-stage green-stage">
+            <svg viewBox="0 0 260 160" className="burn-canvas-svg">
+              <defs>
+                <linearGradient id="skinToneHandClean" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#f7d4c1" />
+                  <stop offset="100%" stopColor="#dca589" />
+                </linearGradient>
+                <linearGradient id="hotPanGradClean" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#475569" />
+                  <stop offset="100%" stopColor="#1e293b" />
+                </linearGradient>
+                <linearGradient id="waterFlowGradClean" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.85" />
+                  <stop offset="100%" stopColor="#0284c7" stopOpacity="0.75" />
+                </linearGradient>
+              </defs>
+
+              <line x1="10" y1="140" x2="250" y2="140" stroke="#a7c8be" strokeWidth="2" />
+
+              {/* STEP 1 DO: Hand pulls away immediately, flames and heat disappear */}
+              {step === 1 && (
+                <g>
+                  {/* Hot Pan on right */}
+                  <g transform="translate(150, 100)">
+                    <rect x="0" y="20" width="75" height="18" rx="4" fill="url(#hotPanGradClean)" />
+                    <rect x="75" y="25" width="22" height="6" rx="2" fill="#0f172a" />
+                    <ellipse cx="38" cy="22" rx="32" ry="6" fill="#f97316" fillOpacity="0.4" />
+                    {/* Disappearing flame */}
+                    <path d="M 32 18 Q 38 6 44 18" fill="#f97316" className="fade-flame" />
+                    <path d="M 34 8 Q 38 0 34 -6" stroke="#f97316" strokeWidth="1.5" strokeLinecap="round" fill="none" className="fade-heat-wave" />
+                  </g>
+
+                  {/* IDENTICAL HAND: Safely pulled back to left */}
+                  <g transform="translate(30, 15)" className="hand-pulled-away">
+                    <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="url(#skinToneHandClean)" stroke="#945a3a" strokeWidth="2" />
+                    <path
+                      d="M 45 106
+                         C 65 102, 85 100, 105 102
+                         C 120 104, 130 110, 126 122
+                         C 118 128, 95 128, 50 128
+                         Z"
+                      fill="url(#skinToneHandClean)"
+                      stroke="#945a3a"
+                      strokeWidth="2"
+                    />
+                    <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="url(#skinToneHandClean)" stroke="#945a3a" strokeWidth="1.8" />
+                    <ellipse cx="82" cy="112" rx="12" ry="7" fill="#f43f5e" fillOpacity="0.45" stroke="#e11d48" strokeWidth="1.5" />
+                  </g>
+
+                  {/* Pull away action indicator */}
+                  <path d="M 125 90 L 85 90" stroke="#16a34a" strokeWidth="2.5" strokeDasharray="3 2" />
+                  <polygon points="85,86 78,90 85,94" fill="#16a34a" />
+                  <rect x="75" y="65" width="85" height="18" rx="4" fill="#16a34a" />
+                  <text x="117" y="77" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#ffffff">
+                    PULL AWAY FAST
+                  </text>
+                </g>
+              )}
+
+              {/* STEP 2 DO: Cool running water continuously flowing from tap */}
+              {step === 2 && (
+                <g>
+                  {/* Tap fixture */}
+                  <g transform="translate(100, 12)">
+                    <rect x="0" y="0" width="16" height="22" rx="3" fill="#94a3b8" stroke="#475569" strokeWidth="1.5" />
+                    <path d="M 8 22 L 8 36 L 22 36 L 22 45" fill="none" stroke="#64748b" strokeWidth="6" strokeLinecap="round" />
+                    <rect x="18" y="42" width="8" height="5" rx="1.5" fill="#475569" />
+                  </g>
+
+                  {/* Continuous Running Water Stream */}
+                  <rect x="120" y="58" width="10" height="58" rx="4" fill="url(#waterFlowGradClean)" className="running-water-flow" />
+                  <ellipse cx="125" cy="114" rx="16" ry="4" fill="#38bdf8" fillOpacity="0.4" />
+                  <circle cx="112" cy="108" r="2.5" fill="#38bdf8" className="splash s1" />
+                  <circle cx="138" cy="106" r="2.5" fill="#38bdf8" className="splash s2" />
+
+                  {/* IDENTICAL HAND under water */}
+                  <g transform="translate(45, 18)">
+                    <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="url(#skinToneHandClean)" stroke="#945a3a" strokeWidth="2" />
+                    <path
+                      d="M 45 106
+                         C 65 102, 85 100, 105 102
+                         C 120 104, 130 110, 126 122
+                         C 118 128, 95 128, 50 128
+                         Z"
+                      fill="url(#skinToneHandClean)"
+                      stroke="#945a3a"
+                      strokeWidth="2"
+                    />
+                    <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="url(#skinToneHandClean)" stroke="#945a3a" strokeWidth="1.8" />
+                    <ellipse cx="80" cy="112" rx="12" ry="7" fill="#38bdf8" fillOpacity="0.4" stroke="#0284c7" strokeWidth="1.5" />
+                  </g>
+
+                  <rect x="15" y="15" width="76" height="20" rx="10" fill="#0284c7" />
+                  <text x="53" y="28" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#ffffff">
+                    ⏱️ 20 MIN WATER
+                  </text>
+                </g>
+              )}
+
+              {/* STEP 3 DO: Aloe Vera Gel tube applied gently */}
+              {step === 3 && (
+                <g>
+                  {/* IDENTICAL HAND */}
+                  <g transform="translate(45, 18)">
+                    <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="url(#skinToneHandClean)" stroke="#945a3a" strokeWidth="2" />
+                    <path
+                      d="M 45 106
+                         C 65 102, 85 100, 105 102
+                         C 120 104, 130 110, 126 122
+                         C 118 128, 95 128, 50 128
+                         Z"
+                      fill="url(#skinToneHandClean)"
+                      stroke="#945a3a"
+                      strokeWidth="2"
+                    />
+                    <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="url(#skinToneHandClean)" stroke="#945a3a" strokeWidth="1.8" />
+                    <ellipse cx="80" cy="112" rx="12" ry="7" fill="#86efac" fillOpacity="0.45" stroke="#22c55e" strokeWidth="1.5" />
+                    <ellipse cx="80" cy="110" rx="5" ry="3" fill="#bbf7d0" stroke="#16a34a" strokeWidth="1" />
+                    <circle cx="95" cy="105" r="2" fill="#22c55e" />
+                  </g>
+
+                  {/* Aloe Vera Tube */}
+                  <g transform="translate(130, 46)" className="gel-tube-widget">
+                    <path d="M 0 0 L 48 -18 L 60 12 L 12 30 Z" fill="#22c55e" stroke="#15803d" strokeWidth="1.8" />
+                    <polygon points="-6,2 -1,0 2,8 -3,10" fill="#15803d" />
+                    <text x="30" y="8" transform="rotate(-20, 30, 8)" fontSize="6.5" fontWeight="900" fill="#ffffff">
+                      ALOE VERA
+                    </text>
+                    <circle cx="-5" cy="12" r="3" fill="#86efac" stroke="#16a34a" strokeWidth="1" />
+                  </g>
+                </g>
+              )}
+
+              {/* STEP 4 DO: Sterile dressing wraps gently */}
+              {step === 4 && (
+                <g>
+                  {/* IDENTICAL HAND */}
+                  <g transform="translate(45, 18)">
+                    <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="url(#skinToneHandClean)" stroke="#945a3a" strokeWidth="2" />
+                    <path
+                      d="M 45 106
+                         C 65 102, 85 100, 105 102
+                         C 120 104, 130 110, 126 122
+                         C 118 128, 95 128, 50 128
+                         Z"
+                      fill="url(#skinToneHandClean)"
+                      stroke="#945a3a"
+                      strokeWidth="2"
+                    />
+                    <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="url(#skinToneHandClean)" stroke="#945a3a" strokeWidth="1.8" />
+
+                    {/* Sterile Dressing Wrapped */}
+                    <g className="sterile-dressing-wrap">
+                      <rect x="66" y="98" width="30" height="28" rx="4" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.8" />
+                      <line x1="74" y1="98" x2="74" y2="126" stroke="#e2e8f0" strokeWidth="1" />
+                      <line x1="84" y1="98" x2="84" y2="126" stroke="#e2e8f0" strokeWidth="1" />
+                    </g>
+                  </g>
+
+                  {/* Clean Cross Badge */}
+                  <g transform="translate(165, 30)">
+                    <circle cx="16" cy="16" r="16" fill="#16a34a" />
+                    <rect x="13" y="7" width="6" height="18" fill="#ffffff" rx="1.5" />
+                    <rect x="7" y="13" width="18" height="6" fill="#ffffff" rx="1.5" />
+                  </g>
+                  <rect x="140" y="70" width="85" height="18" rx="4" fill="#f0fdf4" stroke="#86efac" strokeWidth="1" />
+                  <text x="182" y="82" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#166534">
+                    STERILE NON-STICK
+                  </text>
+                </g>
+              )}
+
+              {/* STEP 5 DO: Pain reliever tablet drops into hand */}
+              {step === 5 && (
+                <g>
+                  {/* IDENTICAL HAND */}
+                  <g transform="translate(45, 18)">
+                    <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="url(#skinToneHandClean)" stroke="#945a3a" strokeWidth="2" />
+                    <path
+                      d="M 45 106
+                         C 65 102, 85 100, 105 102
+                         C 120 104, 130 110, 126 122
+                         C 118 128, 95 128, 50 128
+                         Z"
+                      fill="url(#skinToneHandClean)"
+                      stroke="#945a3a"
+                      strokeWidth="2"
+                    />
+                    <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="url(#skinToneHandClean)" stroke="#945a3a" strokeWidth="1.8" />
+                    <ellipse cx="80" cy="112" rx="12" ry="7" fill="#f43f5e" fillOpacity="0.25" stroke="#e11d48" strokeWidth="1" />
+                    <ellipse cx="108" cy="115" rx="5" ry="3.5" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.2" />
+                  </g>
+
+                  {/* Medicine Bottle */}
+                  <g transform="translate(135, 28)">
+                    <rect x="10" y="10" width="30" height="42" rx="4" fill="#ea580c" stroke="#9a3412" strokeWidth="1.5" />
+                    <rect x="14" y="2" width="22" height="8" rx="2" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
+                    <text x="25" y="34" textAnchor="middle" fontSize="6.5" fontWeight="900" fill="#ffffff">
+                      Rx
+                    </text>
+                    <ellipse cx="18" cy="68" rx="5" ry="3.5" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.2" className="pill-dropping" />
+                  </g>
+                </g>
+              )}
+
+              {/* STEP 6 DO: Healed skin with gentle blush and checkmark */}
+              {step === 6 && (
+                <g>
+                  {/* Clean Healed Hand */}
+                  <g transform="translate(45, 18)">
+                    <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="url(#skinToneHandClean)" stroke="#945a3a" strokeWidth="2" />
+                    <path
+                      d="M 45 106
+                         C 65 102, 85 100, 105 102
+                         C 120 104, 130 110, 126 122
+                         C 118 128, 95 128, 50 128
+                         Z"
+                      fill="url(#skinToneHandClean)"
+                      stroke="#945a3a"
+                      strokeWidth="2"
+                    />
+                    <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="url(#skinToneHandClean)" stroke="#945a3a" strokeWidth="1.8" />
+                    <ellipse cx="80" cy="112" rx="10" ry="6" fill="#fbcfe8" fillOpacity="0.35" />
+                  </g>
+
+                  {/* Growing Green Checkmark Badge */}
+                  <g transform="translate(150, 36)" className="checkmark-growing">
+                    <circle cx="22" cy="22" r="22" fill="#16a34a" />
+                    <path d="M 12 22 L 18 28 L 32 14" fill="none" stroke="#ffffff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </g>
+                  <rect x="135" y="88" width="102" height="18" rx="4" fill="#f0fdf4" stroke="#86efac" strokeWidth="1" />
+                  <text x="186" y="100" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#166534">
+                    HEALED · NO SCARS
+                  </text>
+                </g>
+              )}
+            </svg>
+          </div>
+
+          <div className="card-bottom-banner green">
+            <strong>{currentMeta.doText}</strong>
+            <p>{currentMeta.doDetail}</p>
+          </div>
+        </div>
+
+        {/* ================= RIGHT (RED DON'T) ================= */}
+        <div className="step-card dont-card">
+          <div className="card-top-tag red">
+            <span className="tag-icon">❌</span>
+            <strong>DON'T (AVOID THIS MISTAKE)</strong>
+          </div>
+
+          <div className="card-svg-stage red-stage">
+            <svg viewBox="0 0 260 160" className="burn-canvas-svg">
+              <defs>
+                <linearGradient id="iceCubeDonutClean" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#bae6fd" />
+                  <stop offset="100%" stopColor="#38bdf8" />
+                </linearGradient>
+              </defs>
+
+              <line x1="10" y1="140" x2="250" y2="140" stroke="#fca5a5" strokeWidth="2" />
+
+              {/* STEP 1 DON'T: Hand remains touching hot pan with warning cross */}
+              {step === 1 && (
+                <g>
+                  {/* Hot Pan */}
+                  <g transform="translate(110, 100)">
+                    <rect x="0" y="20" width="75" height="18" rx="4" fill="#1e293b" />
+                    <rect x="75" y="25" width="22" height="6" rx="2" fill="#0f172a" />
+                    <path d="M 20 18 Q 25 2 30 18" fill="#ef4444" className="sizzle-flame" />
+                    <path d="M 40 18 Q 45 -2 50 18" fill="#ea580c" className="sizzle-flame" />
+                  </g>
+
+                  {/* IDENTICAL HAND still touching hot pan */}
+                  <g transform="translate(65, 15)">
+                    <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="#f7d4c1" stroke="#945a3a" strokeWidth="2" />
+                    <path
+                      d="M 45 106
+                         C 65 102, 85 100, 105 102
+                         C 120 104, 130 110, 126 122
+                         C 118 128, 95 128, 50 128
+                         Z"
+                      fill="#f7d4c1"
+                      stroke="#945a3a"
+                      strokeWidth="2"
+                    />
+                    <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="#f7d4c1" stroke="#945a3a" strokeWidth="1.8" />
+                    <ellipse cx="100" cy="118" rx="14" ry="7" fill="#dc2626" fillOpacity="0.75" />
+                  </g>
+
+                  {/* Red Warning Cross */}
+                  <g transform="translate(150, 60)" className="large-red-x-stamp">
+                    <circle cx="16" cy="16" r="18" fill="#ef4444" className="red-x-pulse" />
+                    <line x1="8" y1="8" x2="24" y2="24" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" />
+                    <line x1="24" y1="8" x2="8" y2="24" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" />
+                  </g>
+                </g>
+              )}
+
+              {/* STEP 2 DON'T: Ice cube dropped directly on burn */}
+              {step === 2 && (
+                <g>
+                  {/* IDENTICAL HAND */}
+                  <g transform="translate(45, 18)">
+                    <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="#f7d4c1" stroke="#945a3a" strokeWidth="2" />
+                    <path
+                      d="M 45 106
+                         C 65 102, 85 100, 105 102
+                         C 120 104, 130 110, 126 122
+                         C 118 128, 95 128, 50 128
+                         Z"
+                      fill="#f7d4c1"
+                      stroke="#945a3a"
+                      strokeWidth="2"
+                    />
+                    <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="#f7d4c1" stroke="#945a3a" strokeWidth="1.8" />
+                    <ellipse cx="80" cy="112" rx="14" ry="8" fill="#dc2626" stroke="#b91c1c" strokeWidth="1.5" />
+
+                    {/* Ice cube on burn */}
+                    <g transform="translate(68, 88)" className="ice-cube-drop">
+                      <rect x="0" y="0" width="24" height="24" rx="3" fill="url(#iceCubeDonutClean)" stroke="#0284c7" strokeWidth="1.5" />
+                      <line x1="0" y1="8" x2="24" y2="8" stroke="#ffffff" strokeWidth="1" opacity="0.6" />
+                      <line x1="16" y1="0" x2="16" y2="24" stroke="#ffffff" strokeWidth="1" opacity="0.6" />
+                    </g>
+                  </g>
+
+                  {/* Red X Stamp */}
+                  <g transform="translate(130, 40)" className="large-red-x-stamp">
+                    <circle cx="26" cy="26" r="24" fill="#dc2626" className="red-x-pulse" />
+                    <line x1="15" y1="15" x2="37" y2="37" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
+                    <line x1="37" y1="15" x2="15" y2="37" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
+                  </g>
+                </g>
+              )}
+
+              {/* STEP 3 DON'T: Butter, oil, toothpaste remedies */}
+              {step === 3 && (
+                <g>
+                  {/* IDENTICAL HAND */}
+                  <g transform="translate(25, 18)">
+                    <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="#f7d4c1" stroke="#945a3a" strokeWidth="2" />
+                    <path
+                      d="M 45 106
+                         C 65 102, 85 100, 105 102
+                         C 120 104, 130 110, 126 122
+                         C 118 128, 95 128, 50 128
+                         Z"
+                      fill="#f7d4c1"
+                      stroke="#945a3a"
+                      strokeWidth="2"
+                    />
+                    <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="#f7d4c1" stroke="#945a3a" strokeWidth="1.8" />
+                    <ellipse cx="80" cy="112" rx="12" ry="7" fill="#dc2626" />
+                  </g>
+
+                  <g transform="translate(125, 45)" className="home-remedy r1">
+                    <rect x="0" y="8" width="30" height="16" rx="3" fill="#fef08a" stroke="#ca8a04" strokeWidth="1.2" />
+                    <text x="15" y="19" textAnchor="middle" fontSize="6.5" fontWeight="800" fill="#854d0e">BUTTER</text>
+                  </g>
+                  <g transform="translate(165, 38)" className="home-remedy r2">
+                    <rect x="0" y="10" width="18" height="26" rx="3" fill="#fbbf24" stroke="#d97706" strokeWidth="1.2" />
+                    <text x="9" y="24" textAnchor="middle" fontSize="6" fontWeight="800" fill="#78350f">OIL</text>
+                  </g>
+                  <g transform="translate(190, 65)" className="home-remedy r3">
+                    <path d="M 0 0 L 32 -10 L 36 8 L 4 18 Z" fill="#38bdf8" stroke="#0284c7" strokeWidth="1.2" />
+                    <text x="18" y="6" transform="rotate(-15, 18, 6)" fontSize="5.5" fontWeight="800" fill="#ffffff">PASTE</text>
+                  </g>
+
+                  <g transform="translate(150, 52)" className="large-red-x-stamp">
+                    <circle cx="22" cy="22" r="22" fill="#dc2626" className="red-x-pulse" />
+                    <line x1="12" y1="12" x2="32" y2="32" stroke="#ffffff" strokeWidth="4.5" strokeLinecap="round" />
+                    <line x1="32" y1="12" x2="12" y2="32" stroke="#ffffff" strokeWidth="4.5" strokeLinecap="round" />
+                  </g>
+                </g>
+              )}
+
+              {/* STEP 4 DON'T: Dirty cloth rag with bacteria */}
+              {step === 4 && (
+                <g>
+                  {/* IDENTICAL HAND */}
+                  <g transform="translate(45, 18)">
+                    <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="#f7d4c1" stroke="#945a3a" strokeWidth="2" />
+                    <path
+                      d="M 45 106
+                         C 65 102, 85 100, 105 102
+                         C 120 104, 130 110, 126 122
+                         C 118 128, 95 128, 50 128
+                         Z"
+                      fill="#f7d4c1"
+                      stroke="#945a3a"
+                      strokeWidth="2"
+                    />
+                    <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="#f7d4c1" stroke="#945a3a" strokeWidth="1.8" />
+
+                    {/* Dirty Rag Wrap */}
+                    <g className="dirty-rag-wrap">
+                      <rect x="62" y="96" width="36" height="32" rx="4" fill="#a16207" fillOpacity="0.8" stroke="#713f12" strokeWidth="2" />
+                      <circle cx="72" cy="106" r="3" fill="#451a03" />
+                      <circle cx="85" cy="118" r="4" fill="#451a03" />
+                    </g>
+                  </g>
+
+                  <g transform="translate(135, 45)" className="large-red-x-stamp">
+                    <circle cx="24" cy="24" r="24" fill="#dc2626" className="red-x-pulse" />
+                    <line x1="14" y1="14" x2="34" y2="34" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
+                    <line x1="34" y1="14" x2="14" y2="34" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
+                  </g>
+                </g>
+              )}
+
+              {/* STEP 5 DON'T: Scratching the burn with fingernails */}
+              {step === 5 && (
+                <g>
+                  {/* IDENTICAL HAND */}
+                  <g transform="translate(45, 18)">
+                    <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="#f7d4c1" stroke="#945a3a" strokeWidth="2" />
+                    <path
+                      d="M 45 106
+                         C 65 102, 85 100, 105 102
+                         C 120 104, 130 110, 126 122
+                         C 118 128, 95 128, 50 128
+                         Z"
+                      fill="#f7d4c1"
+                      stroke="#945a3a"
+                      strokeWidth="2"
+                    />
+                    <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="#f7d4c1" stroke="#945a3a" strokeWidth="1.8" />
+                    <ellipse cx="80" cy="112" rx="14" ry="8" fill="#dc2626" stroke="#991b1b" strokeWidth="1.5" />
+                    <line x1="72" y1="108" x2="88" y2="114" stroke="#ffffff" strokeWidth="1.5" />
+                    <line x1="74" y1="112" x2="90" y2="118" stroke="#ffffff" strokeWidth="1.5" />
+                  </g>
+
+                  {/* Sharp scratching fingers */}
+                  <g transform="translate(110, 72)" className="scratching-fingers">
+                    <path d="M 0 0 L 15 25 L 22 20 L 8 -5 Z" fill="#f7d4c1" stroke="#945a3a" strokeWidth="1.8" />
+                    <polygon points="15,25 18,30 22,20" fill="#ffffff" stroke="#945a3a" strokeWidth="1.2" />
+                  </g>
+
+                  <g transform="translate(140, 40)" className="large-red-x-stamp">
+                    <circle cx="24" cy="24" r="24" fill="#dc2626" className="red-x-pulse" />
+                    <line x1="14" y1="14" x2="34" y2="34" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
+                    <line x1="34" y1="14" x2="14" y2="34" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
+                  </g>
+                </g>
+              )}
+
+              {/* STEP 6 DON'T: Infected burn with pus and warning cross */}
+              {step === 6 && (
+                <g>
+                  {/* IDENTICAL HAND */}
+                  <g transform="translate(45, 18)">
+                    <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="#f7d4c1" stroke="#945a3a" strokeWidth="2" />
+                    <path
+                      d="M 45 106
+                         C 65 102, 85 100, 105 102
+                         C 120 104, 130 110, 126 122
+                         C 118 128, 95 128, 50 128
+                         Z"
+                      fill="#f7d4c1"
+                      stroke="#945a3a"
+                      strokeWidth="2"
+                    />
+                    <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="#f7d4c1" stroke="#945a3a" strokeWidth="1.8" />
+                    {/* Swollen infected burn area */}
+                    <ellipse cx="80" cy="112" rx="16" ry="9" fill="#dc2626" stroke="#b91c1c" strokeWidth="2" />
+                    {/* Spreading red streaks */}
+                    <path d="M 75 103 Q 70 94 65 92" stroke="#dc2626" strokeWidth="2" strokeLinecap="round" fill="none" />
+                    <path d="M 85 103 Q 92 92 98 90" stroke="#dc2626" strokeWidth="2" strokeLinecap="round" fill="none" />
+                    {/* Yellow pus droplet */}
+                    <circle cx="80" cy="112" r="4.5" fill="#fef08a" stroke="#ca8a04" strokeWidth="1.5" />
+                  </g>
+
+                  {/* Warning Red X Badge */}
+                  <g transform="translate(145, 36)" className="large-red-x-stamp">
+                    <circle cx="24" cy="24" r="24" fill="#dc2626" className="red-x-pulse" />
+                    <line x1="14" y1="14" x2="34" y2="34" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
+                    <line x1="34" y1="14" x2="14" y2="34" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
+                  </g>
+                  <rect x="125" y="90" width="118" height="18" rx="4" fill="#fef2f2" stroke="#fca5a5" strokeWidth="1" />
+                  <text x="184" y="102" textAnchor="middle" fontSize="7" fontWeight="800" fill="#991b1b">
+                    INFECTION RISK · SEE DOCTOR
+                  </text>
+                </g>
+              )}
+            </svg>
+          </div>
+
+          <div className="card-bottom-banner red">
+            <strong>{currentMeta.dontText}</strong>
+            <p>{currentMeta.dontDetail}</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Stepper Bottom Controls Bar */}
+      <div className="stepper-bottom-controls">
+        <button
+          type="button"
+          className="btn-step-prev"
+          disabled={step <= 1}
+          onClick={() => { setStep((prev) => Math.max(1, prev - 1)); setIsAutoPlaying(false) }}
+        >
+          &larr; Previous Step
+        </button>
+
+        <div className="step-dots-indicator">
+          {[1, 2, 3, 4, 5, 6].map((s) => (
+            <span
+              key={s}
+              className={`dot ${step === s ? 'active' : ''} ${step > s ? 'completed' : ''}`}
+              onClick={() => { setStep(s); setIsAutoPlaying(false) }}
+              title={`Jump to Step ${s}`}
+            />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className="btn-step-next"
+          onClick={() => {
+            if (step < 6) {
+              setStep((prev) => prev + 1)
+            } else {
+              setStep(1)
+            }
+            setIsAutoPlaying(false)
+          }}
+        >
+          {step < 6 ? `Next: Step ${step + 1} →` : '↺ Restart Step 1'}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+// ============================================================================
+// 5. 2ND DEGREE BURN ANIMATION (COOL, REMOVE TIGHT ITEMS, PROTECT BLISTERS, PAINKILLER + CALL AMBULANCE 102)
+// ============================================================================
+export function SecondDegreeBurnAnimation() {
+  const [step, setStep] = useState<number>(1) // 1: COOL, 2: REMOVE TIGHT ITEMS, 3: PROTECT BLISTERS, 4: USE PAINKILLER
+  const [isAutoPlaying, setIsAutoPlaying] = useState<boolean>(false)
+
+  useEffect(() => {
+    if (!isAutoPlaying) return
+    const interval = setInterval(() => {
+      setStep((prev) => (prev >= 4 ? 1 : prev + 1))
+    }, 3400)
+    return () => clearInterval(interval)
+  }, [isAutoPlaying])
+
+  const stepMeta = [
+    {
+      num: 1,
+      title: 'STEP 1 OF 4 — COOL (15–20 MIN RUNNING WATER)',
+      subtitle: 'Run cool, clean tap water gently over the blistered skin for 15 to 20 minutes to halt deep thermal injury.',
+      doText: 'Cool under gentle running water',
+      doDetail: 'Rapidly draws heat out of deep dermis layers and calms acute throbbing pain safely.',
+      dontText: "Don't apply ice or freezing water",
+      dontDetail: 'Ice causes severe vasoconstriction, deep hypothermia, and irreversible tissue frostbite necrosis.',
+    },
+    {
+      num: 2,
+      title: 'STEP 2 OF 4 — REMOVE TIGHT ITEMS IMMEDIATELY',
+      subtitle: 'Quickly remove rings, watches, bracelets, and tight sleeves before edema (swelling) cuts off circulation.',
+      doText: 'Remove rings & tight items now',
+      doDetail: 'Slide off constricting jewelry immediately before swelling begins, safeguarding blood circulation.',
+      dontText: "Don't wait for swelling to develop",
+      dontDetail: 'Swelling turns tight rings and bands into dangerous tourniquets, risking amputations from lost blood flow.',
+    },
+    {
+      num: 3,
+      title: 'STEP 3 OF 4 — PROTECT THE BLISTERS (NEVER POP)',
+      subtitle: 'Keep all fluid-filled blisters intact. The blister roof is the body’s sterile biological dressing.',
+      doText: 'Protect blisters with loose sterile wrap',
+      doDetail: 'Cover very loosely with a sterile non-stick bandage or clean cling film to keep airborne bacteria out.',
+      dontText: "Don't pop, burst, or peel blisters",
+      dontDetail: 'Popping blisters exposes raw dermal nerve endings to agonizing pain and life-threatening sepsis infections.',
+    },
+    {
+      num: 4,
+      title: 'STEP 4 OF 4 — USE PAIN KILLER & ELEVATE',
+      subtitle: 'Take over-the-counter paracetamol or ibuprofen to control pain and elevate the limb to reduce throbbing.',
+      doText: 'Take pain killer (Paracetamol / Ibuprofen)',
+      doDetail: 'Safely controls throbbing pain and inflammation while keeping the burned limb gently elevated.',
+      dontText: "Don't apply toothpaste, butter, or home remedies",
+      dontDetail: 'Butter, ghee, toothpaste, and raw eggs trap heat and introduce severe bacterial contamination.',
+    },
+  ]
+
+  const currentMeta = stepMeta[step - 1]
+
+  return (
+    <div className="second-degree-burn-wrapper">
+      {/* Left Column: Interactive 4-Step Stepper */}
+      <div className="second-degree-main-col">
+        {/* Stepper Tabs Bar */}
+        <div className="stepper-tab-bar">
+          <div className="stepper-pills">
+            {stepMeta.map((s) => (
+              <button
+                key={s.num}
+                type="button"
+                className={`step-pill-btn ${step === s.num ? 'active' : ''}`}
+                onClick={() => { setStep(s.num); setIsAutoPlaying(false) }}
+              >
+                <span className="step-num">{s.num}</span>
+                <span className="step-label">
+                  {s.num === 1 ? '1. COOL' : s.num === 2 ? '2. REMOVE TIGHT ITEMS' : s.num === 3 ? '3. PROTECT BLISTERS' : '4. USE PAIN KILLER'}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            className={`btn-auto-toggle ${isAutoPlaying ? 'playing' : ''}`}
+            onClick={() => setIsAutoPlaying(!isAutoPlaying)}
+            title="Auto-advance through all 4 steps"
+          >
+            {isAutoPlaying ? '⏸ Pause' : '▶ Auto-play'}
+          </button>
+        </div>
+
+        {/* Step Header Banner */}
+        <div className="step-header-banner">
+          <div className="header-badge-row">
+            <span className="step-count-kicker amber">STEP {step} OF 4</span>
+            <h3>{currentMeta.title}</h3>
+          </div>
+          <p>{currentMeta.subtitle}</p>
+        </div>
+
+        {/* Side-by-Side DO vs DON'T Cards */}
+        <div className="step-cards-row">
+          {/* ================= LEFT (GREEN DO) ================= */}
+          <div className="step-card do-card">
+            <div className="card-top-tag green">
+              <span className="tag-icon">✅</span>
+              <strong>DO (CORRECT FIRST AID)</strong>
+            </div>
+
+            <div className="card-svg-stage green-stage">
+              <svg viewBox="0 0 260 160" className="burn-canvas-svg">
+                <defs>
+                  <linearGradient id="skinTone2ndClean" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#f7d4c1" />
+                    <stop offset="100%" stopColor="#dca589" />
+                  </linearGradient>
+                  <linearGradient id="blisterFluidGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#fef08a" stopOpacity="0.8" />
+                    <stop offset="100%" stopColor="#fde047" stopOpacity="0.5" />
+                  </linearGradient>
+                  <linearGradient id="waterFlow2nd" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.85" />
+                    <stop offset="100%" stopColor="#0284c7" stopOpacity="0.75" />
+                  </linearGradient>
+                </defs>
+
+                <line x1="10" y1="140" x2="250" y2="140" stroke="#a7c8be" strokeWidth="2" />
+
+                {/* STEP 1 DO: COOL (Tap water gently flowing over blistered hand) */}
+                {step === 1 && (
+                  <g>
+                    {/* Tap */}
+                    <g transform="translate(100, 10)">
+                      <rect x="0" y="0" width="16" height="22" rx="3" fill="#94a3b8" stroke="#475569" strokeWidth="1.5" />
+                      <path d="M 8 22 L 8 36 L 22 36 L 22 45" fill="none" stroke="#64748b" strokeWidth="6" strokeLinecap="round" />
+                      <rect x="18" y="42" width="8" height="5" rx="1.5" fill="#475569" />
+                    </g>
+                    {/* Running water */}
+                    <rect x="120" y="56" width="10" height="60" rx="4" fill="url(#waterFlow2nd)" className="running-water-flow" />
+                    <ellipse cx="125" cy="115" rx="16" ry="4" fill="#38bdf8" fillOpacity="0.4" />
+                    <circle cx="112" cy="108" r="2.5" fill="#38bdf8" className="splash s1" />
+                    <circle cx="138" cy="106" r="2.5" fill="#38bdf8" className="splash s2" />
+
+                    {/* Hand with prominent 2nd degree fluid blisters */}
+                    <g transform="translate(45, 18)">
+                      <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="url(#skinTone2ndClean)" stroke="#945a3a" strokeWidth="2" />
+                      <path
+                        d="M 45 106
+                           C 65 102, 85 100, 105 102
+                           C 120 104, 130 110, 126 122
+                           C 118 128, 95 128, 50 128
+                           Z"
+                        fill="url(#skinTone2ndClean)"
+                        stroke="#945a3a"
+                        strokeWidth="2"
+                      />
+                      <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="url(#skinTone2ndClean)" stroke="#945a3a" strokeWidth="1.8" />
+                      {/* Moist red base */}
+                      <ellipse cx="80" cy="112" rx="14" ry="8" fill="#f43f5e" fillOpacity="0.4" stroke="#e11d48" strokeWidth="1.2" />
+                      {/* Fluid Blister Domes */}
+                      <ellipse cx="76" cy="110" rx="6" ry="4" fill="url(#blisterFluidGrad)" stroke="#eab308" strokeWidth="1.2" />
+                      <ellipse cx="85" cy="113" rx="4.5" ry="3" fill="url(#blisterFluidGrad)" stroke="#eab308" strokeWidth="1" />
+                      <circle cx="75" cy="109" r="1.2" fill="#ffffff" />
+                    </g>
+                    <rect x="15" y="15" width="76" height="20" rx="10" fill="#0284c7" />
+                    <text x="53" y="28" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#ffffff">
+                      ⏱️ COOL 15–20 MIN
+                    </text>
+                  </g>
+                )}
+
+                {/* STEP 2 DO: REMOVE TIGHT ITEMS (Ring sliding off smoothly before swelling) */}
+                {step === 2 && (
+                  <g>
+                    {/* Hand with finger and ring sliding off */}
+                    <g transform="translate(45, 18)">
+                      <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="url(#skinTone2ndClean)" stroke="#945a3a" strokeWidth="2" />
+                      <path
+                        d="M 45 106
+                           C 65 102, 85 100, 105 102
+                           C 120 104, 130 110, 126 122
+                           C 118 128, 95 128, 50 128
+                           Z"
+                        fill="url(#skinTone2ndClean)"
+                        stroke="#945a3a"
+                        strokeWidth="2"
+                      />
+                      {/* Index finger pointing right */}
+                      <path d="M 60 98 Q 80 84 94 88 Q 88 104 65 104" fill="url(#skinTone2ndClean)" stroke="#945a3a" strokeWidth="1.8" />
+                      {/* Blister on hand */}
+                      <ellipse cx="78" cy="114" rx="10" ry="6" fill="#f43f5e" fillOpacity="0.4" stroke="#e11d48" strokeWidth="1" />
+                      <ellipse cx="78" cy="112" rx="5" ry="3" fill="url(#blisterFluidGrad)" stroke="#eab308" strokeWidth="1" />
+
+                      {/* Gold ring being pulled off towards right */}
+                      <g transform="translate(108, 82)">
+                        <ellipse cx="0" cy="5" rx="5" ry="9" fill="none" stroke="#f59e0b" strokeWidth="3" />
+                        <ellipse cx="0" cy="5" rx="2" ry="6" fill="#fef08a" opacity="0.6" />
+                      </g>
+                    </g>
+
+                    {/* Arrow showing removal motion */}
+                    <path d="M 140 100 L 165 100" stroke="#16a34a" strokeWidth="2.5" strokeDasharray="3 2" />
+                    <polygon points="165,96 172,100 165,104" fill="#16a34a" />
+                    <rect x="130" y="65" width="95" height="18" rx="4" fill="#16a34a" />
+                    <text x="177" y="77" textAnchor="middle" fontSize="7" fontWeight="800" fill="#ffffff">
+                      REMOVE RINGS NOW
+                    </text>
+                  </g>
+                )}
+
+                {/* STEP 3 DO: PROTECT THE BLISTERS (Loose sterile wrap covering intact blisters) */}
+                {step === 3 && (
+                  <g>
+                    {/* Hand with intact blisters */}
+                    <g transform="translate(45, 18)">
+                      <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="url(#skinTone2ndClean)" stroke="#945a3a" strokeWidth="2" />
+                      <path
+                        d="M 45 106
+                           C 65 102, 85 100, 105 102
+                           C 120 104, 130 110, 126 122
+                           C 118 128, 95 128, 50 128
+                           Z"
+                        fill="url(#skinTone2ndClean)"
+                        stroke="#945a3a"
+                        strokeWidth="2"
+                      />
+                      <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="url(#skinTone2ndClean)" stroke="#945a3a" strokeWidth="1.8" />
+                      {/* Protected Blisters */}
+                      <ellipse cx="80" cy="112" rx="14" ry="8" fill="#f43f5e" fillOpacity="0.3" stroke="#e11d48" strokeWidth="1" />
+                      <ellipse cx="76" cy="110" rx="6" ry="4" fill="url(#blisterFluidGrad)" stroke="#eab308" strokeWidth="1.2" />
+                      <ellipse cx="85" cy="113" rx="4.5" ry="3" fill="url(#blisterFluidGrad)" stroke="#eab308" strokeWidth="1" />
+
+                      {/* Loose non-stick sterile dressing floating gently over */}
+                      <g className="sterile-dressing-wrap">
+                        <rect x="62" y="96" width="38" height="32" rx="5" fill="#ffffff" fillOpacity="0.85" stroke="#0ea5e9" strokeWidth="1.8" strokeDasharray="4 2" />
+                        <line x1="72" y1="96" x2="72" y2="128" stroke="#e0f2fe" strokeWidth="1" />
+                        <line x1="84" y1="96" x2="84" y2="128" stroke="#e0f2fe" strokeWidth="1" />
+                      </g>
+                    </g>
+
+                    {/* Shield Icon Badge */}
+                    <g transform="translate(160, 26)">
+                      <path d="M 16 4 L 30 10 L 30 22 C 30 30, 16 36, 16 36 C 16 36, 2 30, 2 22 L 2 10 Z" fill="#16a34a" />
+                      <path d="M 10 18 L 14 22 L 22 14" fill="none" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </g>
+                    <rect x="132" y="68" width="105" height="18" rx="4" fill="#f0fdf4" stroke="#86efac" strokeWidth="1" />
+                    <text x="184" y="80" textAnchor="middle" fontSize="7" fontWeight="800" fill="#166534">
+                      KEEP BLISTERS INTACT
+                    </text>
+                  </g>
+                )}
+
+                {/* STEP 4 DO: USE PAIN KILLER (OTC Medicine bottle & tablet) */}
+                {step === 4 && (
+                  <g>
+                    {/* Hand gently elevated */}
+                    <g transform="translate(40, 12)">
+                      <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="url(#skinTone2ndClean)" stroke="#945a3a" strokeWidth="2" />
+                      <path
+                        d="M 45 106
+                           C 65 102, 85 100, 105 102
+                           C 120 104, 130 110, 126 122
+                           C 118 128, 95 128, 50 128
+                           Z"
+                        fill="url(#skinTone2ndClean)"
+                        stroke="#945a3a"
+                        strokeWidth="2"
+                      />
+                      <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="url(#skinTone2ndClean)" stroke="#945a3a" strokeWidth="1.8" />
+                      <ellipse cx="80" cy="112" rx="12" ry="7" fill="#f43f5e" fillOpacity="0.3" stroke="#e11d48" strokeWidth="1" />
+                      {/* Medicine pill drops into hand */}
+                      <ellipse cx="108" cy="115" rx="5" ry="3.5" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.2" />
+                    </g>
+
+                    {/* Medicine bottle */}
+                    <g transform="translate(135, 26)">
+                      <rect x="10" y="10" width="32" height="44" rx="4" fill="#0284c7" stroke="#0369a1" strokeWidth="1.5" />
+                      <rect x="14" y="2" width="24" height="8" rx="2" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
+                      <text x="26" y="30" textAnchor="middle" fontSize="6.5" fontWeight="900" fill="#ffffff">
+                        PARACETAMOL
+                      </text>
+                      <text x="26" y="42" textAnchor="middle" fontSize="6" fontWeight="700" fill="#bae6fd">
+                        500mg
+                      </text>
+                      <ellipse cx="18" cy="72" rx="5" ry="3.5" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.2" className="pill-dropping" />
+                    </g>
+                    <rect x="125" y="85" width="112" height="18" rx="4" fill="#f0fdf4" stroke="#86efac" strokeWidth="1" />
+                    <text x="181" y="97" textAnchor="middle" fontSize="7" fontWeight="800" fill="#166534">
+                      SAFE PAIN RELIEF
+                    </text>
+                  </g>
+                )}
+              </svg>
+            </div>
+
+            <div className="card-bottom-banner green">
+              <strong>{currentMeta.doText}</strong>
+              <p>{currentMeta.doDetail}</p>
+            </div>
+          </div>
+
+          {/* ================= RIGHT (RED DON'T) ================= */}
+          <div className="step-card dont-card">
+            <div className="card-top-tag red">
+              <span className="tag-icon">❌</span>
+              <strong>DON'T (AVOID THIS MISTAKE)</strong>
+            </div>
+
+            <div className="card-svg-stage red-stage">
+              <svg viewBox="0 0 260 160" className="burn-canvas-svg">
+                <defs>
+                  <linearGradient id="iceCube2ndClean" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stopColor="#bae6fd" />
+                    <stop offset="100%" stopColor="#38bdf8" />
+                  </linearGradient>
+                </defs>
+
+                <line x1="10" y1="140" x2="250" y2="140" stroke="#fca5a5" strokeWidth="2" />
+
+                {/* STEP 1 DON'T: ICE ON BLISTER */}
+                {step === 1 && (
+                  <g>
+                    <g transform="translate(45, 18)">
+                      <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="#f7d4c1" stroke="#945a3a" strokeWidth="2" />
+                      <path
+                        d="M 45 106
+                           C 65 102, 85 100, 105 102
+                           C 120 104, 130 110, 126 122
+                           C 118 128, 95 128, 50 128
+                           Z"
+                        fill="#f7d4c1"
+                        stroke="#945a3a"
+                        strokeWidth="2"
+                      />
+                      <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="#f7d4c1" stroke="#945a3a" strokeWidth="1.8" />
+                      <ellipse cx="80" cy="112" rx="14" ry="8" fill="#dc2626" stroke="#b91c1c" strokeWidth="1.5" />
+
+                      {/* Ice cube on burn */}
+                      <g transform="translate(68, 88)" className="ice-cube-drop">
+                        <rect x="0" y="0" width="24" height="24" rx="3" fill="url(#iceCube2ndClean)" stroke="#0284c7" strokeWidth="1.5" />
+                        <line x1="0" y1="8" x2="24" y2="8" stroke="#ffffff" strokeWidth="1" opacity="0.6" />
+                        <line x1="16" y1="0" x2="16" y2="24" stroke="#ffffff" strokeWidth="1" opacity="0.6" />
+                      </g>
+                    </g>
+
+                    <g transform="translate(130, 40)" className="large-red-x-stamp">
+                      <circle cx="26" cy="26" r="24" fill="#dc2626" className="red-x-pulse" />
+                      <line x1="15" y1="15" x2="37" y2="37" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
+                      <line x1="37" y1="15" x2="15" y2="37" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
+                    </g>
+                  </g>
+                )}
+
+                {/* STEP 2 DON'T: TIGHT RING CONSTRICTING SWOLLEN FINGER */}
+                {step === 2 && (
+                  <g>
+                    <g transform="translate(45, 18)">
+                      <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="#f7d4c1" stroke="#945a3a" strokeWidth="2" />
+                      {/* Swollen hand silhouette */}
+                      <path
+                        d="M 45 104
+                           C 65 98, 88 96, 110 98
+                           C 128 102, 136 114, 130 126
+                           C 120 134, 95 134, 50 132
+                           Z"
+                        fill="#fca5a5"
+                        stroke="#dc2626"
+                        strokeWidth="2.5"
+                      />
+                      {/* Swollen purplish finger with stuck ring digging in */}
+                      <path d="M 60 98 Q 80 82 100 86 Q 92 108 65 106" fill="#f87171" stroke="#dc2626" strokeWidth="2" />
+                      {/* Tight ring cutting into swollen finger */}
+                      <g transform="translate(76, 84)">
+                        <ellipse cx="0" cy="8" rx="3.5" ry="9" fill="#713f12" stroke="#b45309" strokeWidth="3" />
+                        {/* Red constriction lines */}
+                        <line x1="-3" y1="3" x2="3" y2="3" stroke="#991b1b" strokeWidth="2" />
+                        <line x1="-3" y1="13" x2="3" y2="13" stroke="#991b1b" strokeWidth="2" />
+                      </g>
+                    </g>
+
+                    <g transform="translate(140, 36)" className="large-red-x-stamp">
+                      <circle cx="24" cy="24" r="24" fill="#dc2626" className="red-x-pulse" />
+                      <line x1="14" y1="14" x2="34" y2="34" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
+                      <line x1="34" y1="14" x2="14" y2="34" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
+                    </g>
+                    <rect x="115" y="90" width="135" height="18" rx="4" fill="#fef2f2" stroke="#fca5a5" strokeWidth="1" />
+                    <text x="182" y="102" textAnchor="middle" fontSize="6.5" fontWeight="800" fill="#991b1b">
+                      CONSTRICTION CUTS BLOOD
+                    </text>
+                  </g>
+                )}
+
+                {/* STEP 3 DON'T: POPPING BLISTERS WITH NEEDLE */}
+                {step === 3 && (
+                  <g>
+                    <g transform="translate(45, 18)">
+                      <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="#f7d4c1" stroke="#945a3a" strokeWidth="2" />
+                      <path
+                        d="M 45 106
+                           C 65 102, 85 100, 105 102
+                           C 120 104, 130 110, 126 122
+                           C 118 128, 95 128, 50 128
+                           Z"
+                        fill="#f7d4c1"
+                        stroke="#945a3a"
+                        strokeWidth="2"
+                      />
+                      <path d="M 60 98 Q 78 84 86 92 Q 78 104 65 104" fill="#f7d4c1" stroke="#945a3a" strokeWidth="1.8" />
+                      {/* Burst blister with raw dermis */}
+                      <ellipse cx="80" cy="112" rx="14" ry="8" fill="#dc2626" stroke="#b91c1c" strokeWidth="2" />
+                      <path d="M 72 108 L 78 114 L 88 110" stroke="#fef08a" strokeWidth="2" fill="none" />
+                      {/* Sharp needle piercing blister */}
+                      <g transform="translate(100, 95)" className="scratching-fingers">
+                        <line x1="0" y1="0" x2="-22" y2="14" stroke="#475569" strokeWidth="2.5" strokeLinecap="round" />
+                        <polygon points="-22,14 -16,10 -18,16" fill="#475569" />
+                      </g>
+                    </g>
+
+                    <g transform="translate(140, 36)" className="large-red-x-stamp">
+                      <circle cx="24" cy="24" r="24" fill="#dc2626" className="red-x-pulse" />
+                      <line x1="14" y1="14" x2="34" y2="34" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
+                      <line x1="34" y1="14" x2="14" y2="34" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" />
+                    </g>
+                    <rect x="120" y="90" width="128" height="18" rx="4" fill="#fef2f2" stroke="#fca5a5" strokeWidth="1" />
+                    <text x="184" y="102" textAnchor="middle" fontSize="6.5" fontWeight="800" fill="#991b1b">
+                      NEVER BURST BLISTERS
+                    </text>
+                  </g>
+                )}
+
+                {/* STEP 4 DON'T: TOOTHPASTE & BUTTER ON BLISTERS */}
+                {step === 4 && (
+                  <g>
+                    <g transform="translate(25, 18)">
+                      <path d="M 5 110 L 45 106 L 50 128 L 5 132 Z" fill="#f7d4c1" stroke="#945a3a" strokeWidth="2" />
+                      <path
+                        d="M 45 106
+                           C 65 102, 85 100, 105 102
+                           C 120 104, 130 110, 126 122
+                           C 118 128, 95 128, 50 128
+                           Z"
+                        fill="#f7d4c1"
+                        stroke="#945a3a"
+                        strokeWidth="2"
+                      />
+                      <ellipse cx="80" cy="112" rx="14" ry="8" fill="#dc2626" />
+                    </g>
+
+                    <g transform="translate(125, 45)" className="home-remedy r1">
+                      <rect x="0" y="8" width="30" height="16" rx="3" fill="#fef08a" stroke="#ca8a04" strokeWidth="1.2" />
+                      <text x="15" y="19" textAnchor="middle" fontSize="6.5" fontWeight="800" fill="#854d0e">BUTTER</text>
+                    </g>
+                    <g transform="translate(165, 38)" className="home-remedy r2">
+                      <rect x="0" y="10" width="18" height="26" rx="3" fill="#fbbf24" stroke="#d97706" strokeWidth="1.2" />
+                      <text x="9" y="24" textAnchor="middle" fontSize="6" fontWeight="800" fill="#78350f">GHEE</text>
+                    </g>
+                    <g transform="translate(190, 65)" className="home-remedy r3">
+                      <path d="M 0 0 L 32 -10 L 36 8 L 4 18 Z" fill="#38bdf8" stroke="#0284c7" strokeWidth="1.2" />
+                      <text x="18" y="6" transform="rotate(-15, 18, 6)" fontSize="5.5" fontWeight="800" fill="#ffffff">PASTE</text>
+                    </g>
+
+                    <g transform="translate(150, 52)" className="large-red-x-stamp">
+                      <circle cx="22" cy="22" r="22" fill="#dc2626" className="red-x-pulse" />
+                      <line x1="12" y1="12" x2="32" y2="32" stroke="#ffffff" strokeWidth="4.5" strokeLinecap="round" />
+                      <line x1="32" y1="12" x2="12" y2="32" stroke="#ffffff" strokeWidth="4.5" strokeLinecap="round" />
+                    </g>
+                  </g>
+                )}
+              </svg>
+            </div>
+
+            <div className="card-bottom-banner red">
+              <strong>{currentMeta.dontText}</strong>
+              <p>{currentMeta.dontDetail}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Stepper Bottom Controls Bar */}
+        <div className="stepper-bottom-controls">
+          <button
+            type="button"
+            className="btn-step-prev"
+            disabled={step <= 1}
+            onClick={() => { setStep((prev) => Math.max(1, prev - 1)); setIsAutoPlaying(false) }}
+          >
+            &larr; Previous Step
+          </button>
+
+          <div className="step-dots-indicator">
+            {[1, 2, 3, 4].map((s) => (
+              <span
+                key={s}
+                className={`dot ${step === s ? 'active' : ''} ${step > s ? 'completed' : ''}`}
+                onClick={() => { setStep(s); setIsAutoPlaying(false) }}
+                title={`Jump to Step ${s}`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            className="btn-step-next"
+            onClick={() => {
+              if (step < 4) {
+                setStep((prev) => prev + 1)
+              } else {
+                setStep(1)
+              }
+              setIsAutoPlaying(false)
+            }}
+          >
+            {step < 4 ? `Next: Step ${step + 1} →` : '↺ Restart Step 1'}
+          </button>
+        </div>
+      </div>
+
+      {/* Right Column: User-Requested Red Call Ambulance 102 Box */}
+      <div className="call-ambulance-102-box">
+        <div className="ambulance-box-header">
+          <div className="ambulance-siren-beacon">
+            <span className="siren-pulse-ring" />
+            <Icon name="alert" size={26} />
+          </div>
+          <div>
+            <span className="ambulance-kicker">GOVERNMENT EMERGENCY TRANSPORT</span>
+            <h3>CALL AMBULANCE 102</h3>
+            <small>National Free Ambulance Service of India</small>
+          </div>
+        </div>
+
+        <div className="ambulance-call-card">
+          <a href="tel:102" className="btn-ambulance-102-primary">
+            <span className="phone-icon-circle">📞</span>
+            <div className="btn-ambulance-text">
+              <strong>DIAL 102 (FREE)</strong>
+              <span>Instant Ambulance Dispatch</span>
+            </div>
+          </a>
+
+          <a href="tel:112" className="btn-ambulance-112-secondary">
+            🚨 Dial 112 (All-in-One Emergency Helpline)
+          </a>
+        </div>
+
+        <div className="ambulance-criteria-box">
+          <h4>When 2nd Degree Burns Need Immediate Hospital Care:</h4>
+          <ul>
+            <li>⚠️ <strong>Blister size:</strong> Larger than 3 inches (size of the patient's palm).</li>
+            <li>⚠️ <strong>Sensitive areas:</strong> Involves face, eyes, neck, hands, feet, groin, or major joints.</li>
+            <li>⚠️ <strong>Circulation risk:</strong> Circumferential burn encircling an arm, leg, or torso.</li>
+            <li>⚠️ <strong>High-risk patients:</strong> Infants, young children, or elderly individuals.</li>
+            <li>⚠️ <strong>Infection signs:</strong> Spreading redness, pus oozing, or high fever.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ============================================================================
+// 6. 3RD DEGREE BURN ANIMATION (ANIMATED SPEEDING AMBULANCE & RUSH TO HOSPITAL)
+// ============================================================================
+export function ThirdDegreeBurnAnimation() {
+  return (
+    <div className="third-degree-burn-wrapper">
+      {/* Massive Emergency Alert Header */}
+      <div className="rush-hospital-alert-banner">
+        <div className="alert-siren-flare">
+          <span className="flare-ring f1" />
+          <span className="flare-ring f2" />
+          <Icon name="alert" size={36} />
+        </div>
+        <div className="rush-banner-copy">
+          <span className="rush-kicker">CRITICAL LIFE-THREATENING EMERGENCY</span>
+          <h2>🚨 RUSH TO HOSPITAL IMMEDIATELY</h2>
+          <p>
+            <strong>3rd Degree Full Thickness Burn:</strong> Destroys all skin layers down to subcutaneous fat, nerves, and muscle.
+            Requires immediate emergency hospital trauma or specialized burn ICU admission.
+          </p>
+        </div>
+      </div>
+
+      {/* Speeding Ambulance Canvas */}
+      <div className="ambulance-animation-canvas">
+        <div className="speed-lines-wrap">
+          <span className="speed-line sl1" />
+          <span className="speed-line sl2" />
+          <span className="speed-line sl3" />
+          <span className="speed-line sl4" />
+        </div>
+
+        <svg viewBox="0 0 540 200" className="ambulance-speed-svg">
+          <defs>
+            <linearGradient id="roadNightGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#1e293b" />
+              <stop offset="100%" stopColor="#0f172a" />
+            </linearGradient>
+            <linearGradient id="ambulanceChassisGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#ffffff" />
+              <stop offset="100%" stopColor="#f1f5f9" />
+            </linearGradient>
+            <linearGradient id="headlightBeamGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#fef08a" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#fef08a" stopOpacity="0.0" />
+            </linearGradient>
+            <linearGradient id="redBeaconGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#ef4444" />
+              <stop offset="100%" stopColor="#b91c1c" />
+            </linearGradient>
+          </defs>
+
+          {/* Road Surface */}
+          <rect x="0" y="150" width="540" height="50" fill="url(#roadNightGrad)" />
+          <line x1="0" y1="150" x2="540" y2="150" stroke="#475569" strokeWidth="2" />
+          {/* Animated Speeding Dashed Centerlines */}
+          <g className="animated-road-stripes">
+            <line x1="0" y1="175" x2="540" y2="175" stroke="#facc15" strokeWidth="4" strokeDasharray="30 25" />
+          </g>
+
+          {/* Headlight beam shooting forward from front of ambulance */}
+          <polygon points="370,126 535,90 535,160 370,138" fill="url(#headlightBeamGrad)" />
+
+          {/* Speeding Ambulance Vehicle Group (Bobs up and down with vehicle suspension) */}
+          <g className="ambulance-vehicle-group">
+            {/* Shadow */}
+            <ellipse cx="250" cy="155" rx="140" ry="8" fill="#020617" opacity="0.6" />
+
+            {/* Van Body Main Shell */}
+            <path
+              d="M 120 145
+                 L 120 70
+                 C 120 62, 126 56, 134 56
+                 L 300 56
+                 L 340 85
+                 L 375 95
+                 C 382 98, 385 106, 385 114
+                 L 385 145
+                 Z"
+              fill="url(#ambulanceChassisGrad)"
+              stroke="#334155"
+              strokeWidth="2.5"
+            />
+
+            {/* Red Bold Racing Emergency Stripe */}
+            <polygon points="120,110 385,110 385,124 120,124" fill="#dc2626" />
+
+            {/* Windshield */}
+            <polygon points="302,62 338,88 302,88" fill="#38bdf8" fillOpacity="0.85" stroke="#0284c7" strokeWidth="1.5" />
+            {/* Front Driver Side Window */}
+            <polygon points="340,90 365,98 365,110 340,110" fill="#38bdf8" fillOpacity="0.7" stroke="#0284c7" strokeWidth="1.2" />
+            {/* Patient Cabin Windows */}
+            <rect x="140" y="66" width="45" height="28" rx="3" fill="#38bdf8" fillOpacity="0.5" stroke="#0284c7" strokeWidth="1.2" />
+            <rect x="200" y="66" width="45" height="28" rx="3" fill="#38bdf8" fillOpacity="0.5" stroke="#0284c7" strokeWidth="1.2" />
+
+            {/* Medical Red Cross Badge */}
+            <g transform="translate(162, 117)">
+              <circle cx="0" cy="0" r="10" fill="#ffffff" stroke="#b91c1c" strokeWidth="1.5" />
+              <rect x="-2" y="-7" width="4" height="14" fill="#dc2626" rx="1" />
+              <rect x="-7" y="-2" width="14" height="4" fill="#dc2626" rx="1" />
+            </g>
+
+            {/* Bold AMBULANCE 102 Text */}
+            <text x="250" y="122" textAnchor="middle" fontSize="11" fontWeight="900" fill="#ffffff" letterSpacing="0.08em">
+              AMBULANCE 102
+            </text>
+
+            {/* Front Headlight Fixture */}
+            <rect x="378" y="124" width="7" height="12" rx="2" fill="#fef08a" stroke="#ca8a04" strokeWidth="1" />
+            {/* Rear Taillight Fixture */}
+            <rect x="119" y="112" width="4" height="18" rx="1.5" fill="#ef4444" />
+
+            {/* Roof Emergency Light Bar Fixture */}
+            <rect x="220" y="48" width="40" height="8" rx="2" fill="#334155" />
+            {/* Left Red Flasher */}
+            <rect x="222" y="42" width="16" height="8" rx="2" fill="url(#redBeaconGlow)" className="ambulance-siren-red" />
+            {/* Right Blue Flasher */}
+            <rect x="242" y="42" width="16" height="8" rx="2" fill="#2563eb" className="ambulance-siren-blue" />
+            {/* Flashing Radiant Siren Light Waves */}
+            <circle cx="230" cy="45" r="18" fill="#ef4444" fillOpacity="0.35" className="siren-radiant-wave-red" />
+            <circle cx="250" cy="45" r="18" fill="#3b82f6" fillOpacity="0.35" className="siren-radiant-wave-blue" />
+
+            {/* Rear Wheel Arch & Spinning Wheel */}
+            <circle cx="170" cy="148" r="20" fill="#0f172a" />
+            <g transform="translate(170, 148)" className="spinning-ambulance-wheel">
+              <circle cx="0" cy="0" r="16" fill="#1e293b" stroke="#0f172a" strokeWidth="3" />
+              <circle cx="0" cy="0" r="8" fill="#94a3b8" />
+              <line x1="-8" y1="0" x2="8" y2="0" stroke="#ffffff" strokeWidth="1.5" />
+              <line x1="0" y1="-8" x2="0" y2="8" stroke="#ffffff" strokeWidth="1.5" />
+            </g>
+
+            {/* Front Wheel Arch & Spinning Wheel */}
+            <circle cx="330" cy="148" r="20" fill="#0f172a" />
+            <g transform="translate(330, 148)" className="spinning-ambulance-wheel">
+              <circle cx="0" cy="0" r="16" fill="#1e293b" stroke="#0f172a" strokeWidth="3" />
+              <circle cx="0" cy="0" r="8" fill="#94a3b8" />
+              <line x1="-8" y1="0" x2="8" y2="0" stroke="#ffffff" strokeWidth="1.5" />
+              <line x1="0" y1="-8" x2="0" y2="8" stroke="#ffffff" strokeWidth="1.5" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      {/* Emergency Call Action Bar */}
+      <div className="rush-action-strip">
+        <div className="rush-call-buttons">
+          <a href="tel:102" className="btn-rush-ambulance-102">
+            <span className="btn-icon">🚑</span>
+            <div>
+              <strong>CALL AMBULANCE 102</strong>
+              <small>Free National Ambulance Service (India)</small>
+            </div>
+          </a>
+
+          <a href="tel:112" className="btn-rush-112-call">
+            <span className="btn-icon">🚨</span>
+            <div>
+              <strong>DIAL 112 HELPLINE</strong>
+              <small>Unified Police, Medical &amp; Trauma Support</small>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      {/* Critical On-Scene Life-Saving Rules */}
+      <div className="third-degree-rules-grid">
+        <div className="critical-rule-card dont">
+          <div className="rule-card-header red">
+            <span>❌</span>
+            <strong>CRITICAL DON'TS (LIFE THREATS)</strong>
+          </div>
+          <ul>
+            <li><strong>DO NOT apply water or ice:</strong> Cold water triggers severe hypothermia, cardiovascular collapse, and shock.</li>
+            <li><strong>DO NOT remove stuck clothing:</strong> Pulling fabric torn into charred flesh rips open deep subcutaneous layers.</li>
+            <li><strong>DO NOT apply ointments or butter:</strong> Introduces lethal pathogens and contaminates surgical debridement beds.</li>
+            <li><strong>DO NOT give fluids orally:</strong> Deep burn patients face severe paralytic ileus and vomiting risks.</li>
+          </ul>
+        </div>
+
+        <div className="critical-rule-card do">
+          <div className="rule-card-header green">
+            <span>✅</span>
+            <strong>CRITICAL DOS (WHILE WAITING FOR 102)</strong>
+          </div>
+          <ul>
+            <li><strong>Cover with clean dry sterile sheet:</strong> Loosely place a clean non-stick cloth to prevent infection and heat loss.</li>
+            <li><strong>Elevate burned limbs:</strong> Raise burned arms or legs above heart level if feasible to reduce massive edema.</li>
+            <li><strong>Keep patient warm:</strong> Wrap unburned body parts in a clean dry blanket to prevent fatal hypothermia.</li>
+            <li><strong>Monitor breathing continuously:</strong> Check airway if burn occurred in an enclosed space with smoke inhalation.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+
+

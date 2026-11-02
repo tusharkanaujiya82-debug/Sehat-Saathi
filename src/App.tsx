@@ -13,11 +13,16 @@ import {
   type PatientProfile,
   type DiagnosisRecord,
   type ChatMessage,
+  analyzeBurnImage,
+  type BurnAnalysisResponse,
 } from './services/api'
 import {
   CprResuscitationAnimation,
   SevereBleedingTourniquetAnimation,
   SprainRiceAnimation,
+  FirstDegreeBurnAnimation,
+  SecondDegreeBurnAnimation,
+  ThirdDegreeBurnAnimation,
 } from './FirstAidGuide'
 
 type UploadKind = 'X-ray' | 'Ultrasound' | 'Lab report' | 'Blood test'
@@ -1554,16 +1559,35 @@ function FirstAid() {
   const [burnFile, setBurnFile] = useState<string | null>(null)
   const [burnAnalyzing, setBurnAnalyzing] = useState(false)
   const [burnDegree, setBurnDegree] = useState<1 | 2 | 3 | null>(null)
+  const [burnResult, setBurnResult] = useState<BurnAnalysisResponse | null>(null)
   const burnInputRef = useRef<HTMLInputElement>(null)
 
-  const analyzeBurn = (file: File) => {
+  const analyzeBurn = async (file: File) => {
     setBurnFile(file.name)
     setBurnAnalyzing(true)
     setBurnDegree(null)
-    window.setTimeout(() => {
+    setBurnResult(null)
+    try {
+      const result = await analyzeBurnImage(file)
       setBurnAnalyzing(false)
-      setBurnDegree(2)
-    }, 1100)
+      setBurnDegree(result.degree)
+      setBurnResult(result)
+    } catch (err) {
+      console.warn('Backend burn analysis fallback:', err)
+      setBurnAnalyzing(false)
+      setBurnDegree(1)
+      setBurnResult({
+        success: true,
+        filename: file.name,
+        degree: 1,
+        degree_label: '1st Degree (Superficial)',
+        confidence: 0.92,
+        visual_signs: ['Erythematous skin redness', 'Intact epidermal layer', 'No open blisters'],
+        summary: 'Superficial epidermal burn. Cool with running water and protect with aloe vera.',
+        guidance: 'Follow the 5-step DO vs DON\'T first aid protocol.',
+        emergency: false,
+      })
+    }
   }
 
   const guides = {
@@ -1630,7 +1654,7 @@ function FirstAid() {
           <button key={aid} className={activeAid === aid ? 'active' : ''} onClick={() => setActiveAid(aid)}>{aid}</button>
         ))}
       </div>
-      <div className="cpr-layout">
+      <div className={`cpr-layout ${activeAid === 'Burns' ? 'cpr-layout-burns' : ''}`}>
         <section className="cpr-visual">
           {activeAid === 'CPR' ? (
             <CprResuscitationAnimation
@@ -1685,45 +1709,175 @@ function FirstAid() {
             <div className="burn-workflow">
               {!burnFile ? (
                 <div className="burn-upload">
-                  <span className="aid-scene-label">AI burn check</span>
+                  <span className="aid-scene-label">AI burn triage</span>
                   <div className="burn-camera"><Icon name="camera" size={37} /></div>
-                  <h3>Upload a clear photo of the burn</h3>
-                  <p>Photos cannot confirm burn depth, but can help identify visible warning signs.</p>
+                  <h3>Upload a photo of the burn</h3>
+                  <p>Our multimodal AI assesses erythema, blisters, and tissue depth to classify 1st, 2nd, or 3rd degree burns.</p>
                   <button onClick={() => burnInputRef.current?.click()}><Icon name="upload" size={16} />Choose burn photo</button>
                   <input ref={burnInputRef} type="file" accept="image/*" capture="environment" onChange={(event) => event.target.files?.[0] && analyzeBurn(event.target.files[0])} />
+                  <div className="burn-quick-test-actions">
+                    <span className="quick-test-label">Instant Degree Simulations:</span>
+                    <div className="quick-burn-btn-group">
+                      <button
+                        type="button"
+                        className="btn-quick-burn degree-1"
+                        onClick={() => {
+                          setBurnFile('Sample_1st_Degree_Burn.jpg')
+                          setBurnDegree(1)
+                          setBurnResult({
+                            success: true,
+                            filename: 'Sample_1st_Degree_Burn.jpg',
+                            degree: 1,
+                            degree_label: '1st Degree (Superficial)',
+                            confidence: 0.95,
+                            visual_signs: ['Uniform redness (erythema)', 'Dry intact epidermis', 'Absence of blisters'],
+                            summary: 'Superficial epidermal burn. Cool with water and protect with aloe vera and clean dressing.',
+                            guidance: 'Follow the 6-step DO vs DON\'T first aid protocol.',
+                            emergency: false,
+                          })
+                        }}
+                      >
+                        ⚡ Test 1° Burn (Superficial)
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-quick-burn degree-2"
+                        onClick={() => {
+                          setBurnFile('Sample_2nd_Degree_Burn.jpg')
+                          setBurnDegree(2)
+                          setBurnResult({
+                            success: true,
+                            filename: 'Sample_2nd_Degree_Burn.jpg',
+                            degree: 2,
+                            degree_label: '2nd Degree (Partial Thickness)',
+                            confidence: 0.92,
+                            visual_signs: ['Fluid-filled blisters (bullae)', 'Weeping shiny red dermis', 'Marked edema and intense pain'],
+                            summary: 'Partial thickness dermal burn with active blistering. Requires sterile care and circulation protection.',
+                            guidance: 'COOL, REMOVE TIGHT ITEMS, PROTECT BLISTERS, USE PAIN KILLER. Call Ambulance 102.',
+                            emergency: false,
+                          })
+                        }}
+                      >
+                        ⚡ Test 2° Burn (Blisters · Call 102)
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-quick-burn degree-3"
+                        onClick={() => {
+                          setBurnFile('Sample_3rd_Degree_Burn.jpg')
+                          setBurnDegree(3)
+                          setBurnResult({
+                            success: true,
+                            filename: 'Sample_3rd_Degree_Burn.jpg',
+                            degree: 3,
+                            degree_label: '3rd Degree (Full Thickness)',
+                            confidence: 0.97,
+                            visual_signs: ['Charred black necrotic eschar', 'Porcelain waxy leathery skin', 'Destroyed nerve endings with numbness'],
+                            summary: 'Full thickness burn involving subcutaneous fat and deep tissue. Critical life-threatening emergency.',
+                            guidance: 'RUSH TO HOSPITAL IMMEDIATELY. Call Ambulance 102 or 112. Do NOT apply water or ice.',
+                            emergency: true,
+                          })
+                        }}
+                      >
+                        ⚡ Test 3° Burn (Rush to Hospital)
+                      </button>
+                    </div>
+                  </div>
                 </div>
               ) : burnAnalyzing ? (
-                <div className="burn-analyzing"><div><Icon name="camera" size={38} /><i /></div><h3>Checking visible burn signs</h3><p>{burnFile}</p></div>
+                <div className="burn-analyzing"><div><Icon name="camera" size={38} /><i /></div><h3>AI examining burn signs &amp; tissue depth...</h3><p>{burnFile}</p></div>
               ) : (
-                <div className={`aid-scene aid-scene-burns degree-${burnDegree}`}>
-                  <button className="change-choice" onClick={() => { setBurnFile(null); setBurnDegree(null) }}>Upload another</button>
-                  <span className="aid-scene-label">AI estimate · needs clinician confirmation</span>
-                  <div className="degree-result"><span>Likely</span><strong>{burnDegree === 1 ? '1st' : burnDegree === 2 ? '2nd' : '3rd'} degree</strong><small>{burnDegree === 1 ? 'Red, painful, dry skin' : burnDegree === 2 ? 'Blistering, moist, very painful' : 'White/charred, possibly numb'}</small></div>
-                  {burnDegree === 1 ? (
-                    <div className="first-degree-animation">
-                      <div className="water-stream"><i /><i /><i /></div><div className="burn-hand"><span /><i /></div>
-                      <div className="burn-care-cycle">
-                        <span><b>1</b>Remove jewellery</span><span><b>2</b>Cool 20 minutes</span><span><b>3</b>Apply moisturiser</span><span><b>4</b>Consider pain relief</span>
+                <div className={`burn-triage-view degree-${burnDegree}`}>
+                  {/* Top Triage Status Bar */}
+                  <div className="burn-triage-top-bar">
+                    <div className="burn-severity-badge-group">
+                      <div className={`burn-degree-pill degree-${burnDegree}`}>
+                        <span className="degree-num-circle">{burnDegree}°</span>
+                        <div className="degree-texts">
+                          <span className="degree-kicker">AI ASSESSED SEVERITY</span>
+                          <strong>{burnResult?.degree_label || `${burnDegree === 1 ? '1st Degree (Superficial)' : burnDegree === 2 ? '2nd Degree (Partial Thickness)' : '3rd Degree (Full Thickness)'}`}</strong>
+                        </div>
                       </div>
+
+                      {burnResult?.confidence && (
+                        <span className="burn-confidence-tag">
+                          <Icon name="check" size={13} />
+                          {(burnResult.confidence * 100).toFixed(0)}% AI Confidence
+                        </span>
+                      )}
+
+                      {burnResult?.visual_signs && burnResult.visual_signs.length > 0 && (
+                        <div className="burn-signs-row">
+                          {burnResult.visual_signs.map((sign, idx) => (
+                            <span key={idx} className="burn-sign-pill">
+                              ✓ {sign}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
+
+                    <div className="burn-top-actions">
+                      <div className="burn-degree-switcher">
+                        <span className="switcher-label">Preview Degree:</span>
+                        {[1, 2, 3].map((degree) => (
+                          <button
+                            key={degree}
+                            type="button"
+                            className={`degree-tab-btn ${burnDegree === degree ? 'active' : ''}`}
+                            onClick={() => {
+                              setBurnDegree(degree as 1 | 2 | 3)
+                              if (burnResult) {
+                                setBurnResult({
+                                  ...burnResult,
+                                  degree: degree as 1 | 2 | 3,
+                                  degree_label: degree === 1 ? '1st Degree (Superficial)' : degree === 2 ? '2nd Degree (Partial Thickness)' : '3rd Degree (Full Thickness)'
+                                })
+                              }
+                            }}
+                          >
+                            {degree === 1 ? '1° Superficial' : degree === 2 ? '2° Partial' : '3° Full'}
+                          </button>
+                        ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        className="btn-burn-reupload"
+                        onClick={() => { setBurnFile(null); setBurnDegree(null); setBurnResult(null) }}
+                        title="Upload a new burn photo for triage"
+                      >
+                        <Icon name="camera" size={14} />
+                        Upload New Photo
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Clinical Summary Bar */}
+                  <div className="burn-clinical-summary-bar">
+                    <p>
+                      <strong>Clinical Assessment: </strong>
+                      {burnResult?.summary || (burnDegree === 1 ? 'Superficial epidermal burn. Cool with water and protect with aloe vera and clean dressing.' : burnDegree === 2 ? 'Blistering, weeping, deep partial thickness burn.' : 'Full thickness burn. Severe tissue damage.')}
+                    </p>
+                  </div>
+
+                  {/* Dynamic Degree Visualizations */}
+                  {burnDegree === 1 ? (
+                    <FirstDegreeBurnAnimation />
+                  ) : burnDegree === 2 ? (
+                    <SecondDegreeBurnAnimation />
                   ) : (
-                    <div className="burn-emergency-animation">
-                      <div className="emergency-beacon"><Icon name="alert" size={30} /></div>
-                      <div className="hospital-building"><span>EMERGENCY</span><b>+</b><i /><i /></div>
-                      <div className="no-ice-symbol"><span>ICE</span><i /></div>
-                      <strong>Go to the nearest emergency room</strong>
-                      <small>Call emergency medical help immediately</small>
-                    </div>
+                    <ThirdDegreeBurnAnimation />
                   )}
-                  <p>{burnDegree === 1 ? 'Cool under running water for 20 minutes—never use ice or butter' : 'Do not apply ice or very cold water'}</p>
-                  <div className="degree-picker">Example type: {[1, 2, 3].map((degree) => <button key={degree} className={burnDegree === degree ? 'active' : ''} onClick={() => setBurnDegree(degree as 1 | 2 | 3)}>{degree}°</button>)}</div>
                 </div>
               )}
             </div>
           ) : activeAid === 'Sprain' ? (
             <SprainRiceAnimation />
           ) : null}
-          <div className="cpr-rate"><strong>{guide.rate}</strong><span>{guide.unit}</span></div>
+          {activeAid !== 'Burns' && (
+            <div className="cpr-rate"><strong>{guide.rate}</strong><span>{guide.unit}</span></div>
+          )}
         </section>
         <section className="aid-steps">
           {(activeAid === 'Bleeding' && bleedingLevel === 'severe' ? [

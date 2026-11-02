@@ -18,6 +18,7 @@ from lab_analysis import parse_lab_values
 from image_analysis import process_medical_image, is_local_model_available
 from clinical_fusion import synthesize_clinical_fusion
 from clinical_chat_engine import generate_asha_clinical_reply
+from burn_analysis import analyze_burn_image
 
 # Load environment variables from backend/.env
 load_dotenv()
@@ -742,4 +743,30 @@ async def upload_medical_image(
         raise HTTPException(
             status_code=500,
             detail=f"Unable to process medical image: {str(e)}"
+        )
+
+@app.post("/api/burn/analyze")
+async def evaluate_burn_photo(file: UploadFile = File(...)):
+    """Evaluate burn photograph severity (1st, 2nd, or 3rd degree) with Gemini Multimodal Vision."""
+    content = await file.read()
+    if not content:
+        raise HTTPException(status_code=400, detail="Uploaded file is empty.")
+
+    if len(content) > 15 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="File size exceeds 15 MB limit.")
+
+    try:
+        result = analyze_burn_image(
+            image_bytes=content,
+            gemini_client=gemini_client,
+            gemini_model=GEMINI_MODEL
+        )
+        result["filename"] = file.filename
+        return result
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(
+            status_code=500,
+            detail=f"Burn evaluation failed: {str(e)}"
         )
