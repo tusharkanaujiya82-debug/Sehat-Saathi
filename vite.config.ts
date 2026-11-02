@@ -39,7 +39,11 @@ react(),
       watch: {
         ignored: [
           '**/.figma/**',
-],
+          '**/backend/**',
+          '**/dist/**',
+          '**/*.json',
+          '**/*.log',
+        ],
       },
     },
     preview: {
